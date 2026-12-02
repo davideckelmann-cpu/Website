@@ -149,7 +149,7 @@ export const en = {
     serien: [
       { id: 'tisch', title: 'At the pink table', line: 'Single stems and small arrangements against a quiet ground. Studies in line, weight and empty space.' },
       { id: 'sockel', title: 'On the plinth', line: 'Arrangements made to be seen from every side. Height, overhang, asymmetry.' },
-      { id: 'studio183', title: 'Studio 183, October 2025', line: 'An installation of air plants and orchids at Studio 183, from build-up to the finished room.' },
+      { id: 'studio183', title: 'Studio 183', line: 'An installation of air plants and orchids at Studio 183, from build-up to the finished room.' },
       { id: 'raeume', title: 'In rooms', line: 'Flowers where they stand: in the salon, at reception, in the hall.' },
       { id: 'nah', title: 'Up close', line: 'Bouquets in hand, blooms in detail, seed heads and tendrils.' },
     ],
