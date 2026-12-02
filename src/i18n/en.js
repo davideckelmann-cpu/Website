@@ -148,10 +148,10 @@ export const en = {
     lead: 'A selection of our work, from hand-tied bouquets to event floristry and installations. They show style, scale and atmosphere.',
     serien: [
       { id: 'beton', title: 'Light and concrete', line: 'Morning light against a concrete wall: hard shadows, white plinths, blooms on the ground.' },
+      { id: 'raeume', title: 'In rooms', line: 'Flowers where they stand: in the salon, at reception, in the hall.' },
       { id: 'studio183', title: 'Studio 183', line: 'An installation of air plants and orchids at Studio 183, from build-up to the finished room.' },
       { id: 'sockel', title: 'On the plinth', line: 'Arrangements made to be seen from every side. Height, overhang, asymmetry.' },
       { id: 'tisch', title: 'At the pink table', line: 'Single stems and small arrangements against a quiet ground. Studies in line, weight and empty space.' },
-      { id: 'raeume', title: 'In rooms', line: 'Flowers where they stand: in the salon, at reception, in the hall.' },
       { id: 'nah', title: 'Up close', line: 'Bouquets in hand, blooms in detail, seed heads and tendrils.' },
     ],
     bild: 'image',
