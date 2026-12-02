@@ -181,6 +181,7 @@ export const de = {
     eyebrowLink: 'Angebot', eyebrow: 'Sträuße',
     h1: 'Ein Strauß ist eine Geste.',
     lead: 'Zum Feiern, zum Danken, zum Abschiednehmen. Wir binden aus dem, was gerade blüht, und liefern in Berlin.',
+    bilderAlt: ['Strauß mit Anthurien und Korkenzieherweide in der Papiertüte', 'Strauß mit Pfingstrosen in einer hellen Vase', 'Strauß mit Rittersporn und Allium'],
     statement: 'Jeder Strauß', statementEm: 'ein Moment, der bleibt.',
     introA: 'Ob als Dank, zu einem Neuanfang oder einfach so: Jeder Strauß entsteht aus dem, was die Saison gerade bietet, mit Blick auf Farbe, Form und Anlass. Regional bezogen, von Hand gebunden und zuverlässig in Berlin geliefert.',
     introMuted: 'Sträuße gibt es ab 55 €. Je nach Saison und Blume kann der Preis leicht schwanken: Eine Artischocke hat einen anderen Wert als eine Zinnie.',

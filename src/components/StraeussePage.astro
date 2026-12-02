@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactCTA from './ContactCTA.astro';
+import { getPageImages } from '../utils/pageImages.js';
 import { getLangFromUrl, useTranslations, localizePath } from '../i18n/index.js';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang).straeusse;
 const L = (p) => localizePath(p, lang);
+// Bilderreihe aus public/images/straeusse-1.jpg, -2, -3 … (automatisch erkannt)
+const bilder = getPageImages('straeusse').images;
+const alts = t.bilderAlt || [];
 ---
 <Base title={t.metaTitle} description={t.metaDescription} path="/angebot/straeusse/">
   <section class="ed-head">
@@ -13,6 +17,17 @@ const L = (p) => localizePath(p, lang);
     <h1 data-reveal style="--reveal-delay:80ms">{t.h1}</h1>
     <p class="lead" data-reveal style="--reveal-delay:160ms">{t.lead}</p>
   </section>
+
+  {bilder.length > 1 && (
+    <section class="container ed-treppe" data-reveal>
+      {bilder.map((src, i) => (
+        <figure class={`treppe-item pos-${i % 3}`}>
+          <img src={src} alt={alts[i] || `${t.h1} — ${i + 1}`} width="1200" height="1600" loading="lazy"
+               onerror="this.closest('figure').style.display='none'" />
+        </figure>
+      ))}
+    </section>
+  )}
 
   <section class="ed-statement" data-reveal>
     <p>{t.statement} <span>—</span> {t.statementEm}</p>

@@ -181,6 +181,7 @@ export const en = {
     eyebrowLink: 'Services', eyebrow: 'Bouquets',
     h1: 'A bouquet is a gesture.',
     lead: 'To celebrate, to thank, to say goodbye. We tie from whatever is in bloom and deliver in Berlin.',
+    bilderAlt: ['Bouquet with anthurium and corkscrew willow in a paper bag', 'Bouquet with peonies in a pale vase', 'Bouquet with delphinium and allium'],
     statement: 'Every bouquet', statementEm: 'a moment that stays.',
     introA: 'As a thank-you, for a new beginning or just because: every bouquet is made from what the season offers, with an eye for colour, form and occasion. Regionally sourced, tied by hand and reliably delivered in Berlin.',
     introMuted: 'Bouquets start from €55. Depending on the season and the flowers, the price may vary slightly: an artichoke has a different value than a zinnia.',
