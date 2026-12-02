@@ -1,7 +1,8 @@
 ---
 // Wiederverwendbares Kontaktformular (Web3Forms).
 import { getLangFromUrl, useTranslations, localizePath } from '../i18n/index.js';
-const { compact = false, onDark = false } = Astro.props;
+// abo: zusätzliche Felder für die Abo-Seite (Modell, Lieferort, Beginn)
+const { compact = false, onDark = false, abo = false, models = [] } = Astro.props;
 const ACCESS_KEY = "799b7099-e75e-4b32-b151-9f7a2c7e13e2"; // Web3Forms Key (aktiv)
 const lang = getLangFromUrl(Astro.url);
 const f = useTranslations(lang).form;
@@ -9,7 +10,7 @@ const L = (p) => localizePath(p, lang);
 ---
 <form class={`cf-form ${onDark ? "on-dark" : ""}`} data-web3form>
   <input type="hidden" name="access_key" value={ACCESS_KEY} />
-  <input type="hidden" name="subject" value={f.subject} />
+  <input type="hidden" name="subject" value={abo ? f.subjectAbo : f.subject} />
   <input type="hidden" name="from_name" value="Lilac & Bergamot Website" />
   <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" />
 
@@ -23,7 +24,20 @@ const L = (p) => localizePath(p, lang);
     <input class="field" type="text" name="Name" placeholder={f.name} required />
   )}
   <input class="field" type="email" name="E-Mail" placeholder={f.email} required />
-  <textarea class="field" name="Nachricht" rows={compact ? 4 : 6} placeholder={f.nachricht} required></textarea>
+  {abo && (
+    <>
+      <label class="cf-label" for="cf-modell">{f.modell}</label>
+      <select class="field cf-select" id="cf-modell" name="Abo-Modell" data-abo-select>
+        <option value={f.modellUnsure}>{f.modellUnsure}</option>
+        {models.map((m) => (
+          <option value={`${m.name} · ${m.rhythm}`} data-model={m.name}>{m.name} · {m.rhythm} · {m.price}</option>
+        ))}
+      </select>
+      <input class="field" type="text" name="Lieferort" placeholder={f.lieferort} />
+      <input class="field" type="text" name="Gewünschter Beginn" placeholder={f.beginn} />
+    </>
+  )}
+  <textarea class="field" name="Nachricht" rows={abo ? 3 : (compact ? 4 : 6)} placeholder={abo ? f.nachrichtAbo : f.nachricht} required={!abo}></textarea>
 
   <label class="cf-consent">
     <input type="checkbox" name="Einwilligung" required />
@@ -45,6 +59,14 @@ const L = (p) => localizePath(p, lang);
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
   .field::placeholder { color: var(--text-muted); }
+  .cf-label { font-size: 0.85rem; color: var(--text-soft); margin-bottom: -0.4rem; }
+  .cf-select {
+    -webkit-appearance: none; appearance: none; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 1.4rem) 50%, calc(100% - 1rem) 50%;
+    background-size: 0.4rem 0.4rem; background-repeat: no-repeat;
+    padding-right: 2.5rem;
+  }
   .field:focus {
     outline: none; border-color: var(--malve);
     box-shadow: 0 0 0 3px rgba(138,62,125,0.15);
@@ -78,6 +100,7 @@ const L = (p) => localizePath(p, lang);
     border-color: var(--flieder);
     box-shadow: 0 0 0 3px rgba(255,255,255,0.30);
   }
+  .cf-form.on-dark .cf-label { color: rgba(248,254,206,0.82); }
   .cf-form.on-dark .cf-consent { color: rgba(248,254,206,0.82); }
   .cf-form.on-dark .cf-consent a { color: var(--flieder); }
   .cf-form.on-dark .cf-consent input { accent-color: var(--flieder); }

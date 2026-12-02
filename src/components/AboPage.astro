@@ -38,6 +38,7 @@ const t = useTranslations(lang).abo;
             </div>
             <p>{m.desc}</p>
             <span class="rhythm">{m.rhythm}</span>
+            <a class="model-cta" href="#anfrage" data-pick-model={m.name}>{t.ctaModel.replace('{name}', m.name)}</a>
           </div>
         </article>
       ))}
@@ -45,7 +46,7 @@ const t = useTranslations(lang).abo;
     <p class="note" data-reveal>{t.note}</p>
   </section>
 
-  <ContactCTA />
+  <ContactCTA abo={true} models={t.models} text={t.ctaText} />
 </Base>
 
 <style>
@@ -63,6 +64,8 @@ const t = useTranslations(lang).abo;
   .model-row h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; color: var(--pflaume); }
   .model-row .price { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; color: var(--accent); white-space: nowrap; }
   .model-row p { font-size: 0.98rem; color: var(--text-soft); }
+  .model-cta { display: table; margin-top: 1rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pflaume); border-bottom: 1px solid var(--malve); padding-bottom: 0.2rem; transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .model-cta:hover, .model-cta:focus-visible { color: var(--malve); border-color: var(--pflaume); }
   .rhythm { display: inline-block; margin-top: 0.6rem; font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
   .note { margin-top: var(--sp-lg); color: var(--text-soft); max-width: 70ch; }
   @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: var(--sp-lg); } }
@@ -71,3 +74,23 @@ const t = useTranslations(lang).abo;
     .model-img { height: auto; }
   }
 </style>
+
+<script>
+  // Übernimmt das gewählte Modell ins Anfrageformular (auch über ?modell=Standard)
+  function pickModel(name) {
+    const select = document.querySelector('[data-abo-select]');
+    if (!select || !name) return;
+    for (let i = 0; i < select.options.length; i++) {
+      if (select.options[i].getAttribute('data-model') === name) { select.selectedIndex = i; break; }
+    }
+  }
+  document.querySelectorAll('[data-pick-model]').forEach((link) => {
+    link.addEventListener('click', () => {
+      pickModel(link.getAttribute('data-pick-model'));
+      const select = document.querySelector('[data-abo-select]');
+      if (select) setTimeout(() => select.focus({ preventScroll: true }), 400);
+    });
+  });
+  const fromUrl = new URLSearchParams(window.location.search).get('modell');
+  if (fromUrl) pickModel(fromUrl);
+</script>

@@ -115,6 +115,12 @@ export const en = {
     consentLink: 'privacy policy',
     submit: 'Send message',
     subject: 'New enquiry via lilac-bergamot.com',
+    modell: 'Subscription model',
+    modellUnsure: 'Not sure yet, please advise',
+    lieferort: 'Delivery address in Berlin (company, address)',
+    beginn: 'Preferred start, e.g. January 2027',
+    nachrichtAbo: 'Tell us about your space (optional)',
+    subjectAbo: 'New subscription enquiry via lilac-bergamot.com',
   },
   impressionen: {
     metaTitle: 'Gallery — Lilac & Bergamot, Floristry in Berlin',
@@ -147,6 +153,8 @@ export const en = {
       { name: 'Flex', desc: 'A balanced bouquet every two weeks, for rooms where flowers may stay a little longer. Bouquet or vase', rhythm: 'once every two weeks', price: 'from €135 / month', img: '/images/ueber-uns-5.jpg' },
       { name: 'Gallery', desc: 'Generous and expansive, for a foyer or showroom. Bouquet or vase', rhythm: 'once every two weeks', price: 'from €195 / month', img: '/images/ueber-uns-6.jpg' },
     ],
+    ctaModel: 'Enquire about {name}',
+    ctaText: 'Choose a model or simply write to us. We advise you personally and find the rhythm that suits your space.',
     note: 'We deliver fresh bouquets and arrangements weekly or every two weeks, matched to your rooms. Made by hand and brought straight to you, in Berlin. All prices are per month. We are happy to find the right model with you in a short conversation.',
   },
   straeusse: {

@@ -1,29 +1,29 @@
 ---
 import ContactForm from './ContactForm.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/index.js';
-const { compact = false } = Astro.props;
+const { compact = false, abo = false, models = [], text = null } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang).cta;
 ---
-<section class={`cta-band ${compact ? 'compact' : ''}`}>
+<section id="anfrage" class={`cta-band ${compact ? 'compact' : ''}`}>
   <div class="container cta-inner" data-reveal>
     <div class="cta-copy">
       <span class="eyebrow">{t.eyebrow}</span>
       <h2>{t.h2}</h2>
-      <p>{t.text}</p>
+      <p>{text ?? t.text}</p>
       <div class="cta-contact">
         <a href="tel:+493062904677">+49 (0) 30 629 046 77</a>
         <a href="mailto:hello@lilac-bergamot.com">hello@lilac-bergamot.com</a>
       </div>
     </div>
     <div class="cta-form">
-      <ContactForm compact={true} onDark={true} />
+      <ContactForm compact={true} onDark={true} abo={abo} models={models} />
     </div>
   </div>
 </section>
 
 <style>
-  .cta-band { background: var(--bg-inverse); color: var(--limette); padding-block: var(--sp-2xl); }
+  .cta-band { scroll-margin-top: 5rem; background: var(--bg-inverse); color: var(--limette); padding-block: var(--sp-2xl); }
   .cta-band.compact { padding-block: var(--sp-xl); }
   .cta-inner {
     display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2xl); align-items: start;

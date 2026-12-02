@@ -115,6 +115,12 @@ export const de = {
     consentLink: 'Datenschutzerklärung',
     submit: 'Nachricht senden',
     subject: 'Neue Anfrage über lilac-bergamot.com',
+    modell: 'Abo-Modell',
+    modellUnsure: 'Noch unsicher, bitte beraten',
+    lieferort: 'Lieferort in Berlin (Firma, Adresse)',
+    beginn: 'Gewünschter Beginn, z. B. Januar 2027',
+    nachrichtAbo: 'Erzählen Sie uns von Ihren Räumen (optional)',
+    subjectAbo: 'Neue Abo-Anfrage über lilac-bergamot.com',
   },
   impressionen: {
     metaTitle: 'Impressionen — Lilac & Bergamot, Floristik in Berlin',
@@ -147,6 +153,8 @@ export const de = {
       { name: 'Flex', desc: 'Ein ausgewogener Strauß alle zwei Wochen, für Räume, in denen Blumen länger stehen dürfen. Strauß oder Vase', rhythm: '1× alle zwei Wochen', price: 'ab 135 € / Monat', img: '/images/ueber-uns-5.jpg' },
       { name: 'Gallery', desc: 'Großzügig und raumgreifend, für Foyer oder Showroom. Strauß oder Vase', rhythm: '1× alle zwei Wochen', price: 'ab 195 € / Monat', img: '/images/ueber-uns-6.jpg' },
     ],
+    ctaModel: '{name} anfragen',
+    ctaText: 'Wählen Sie ein Modell oder schreiben Sie uns einfach. Wir beraten Sie persönlich und finden den Rhythmus, der zu Ihren Räumen passt.',
     note: 'Wir liefern wöchentlich oder alle zwei Wochen frische Sträuße und Arrangements, abgestimmt auf Ihre Räume. Von Hand gebunden und direkt zu Ihnen gebracht, in Berlin. Alle Preise gelten pro Monat. Welches Modell passt, klären wir gern in einem kurzen Gespräch.',
   },
   straeusse: {
