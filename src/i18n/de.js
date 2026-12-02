@@ -146,6 +146,14 @@ export const de = {
     eyebrow: 'Impressionen',
     h1: 'Ein Eindruck unserer Arbeit',
     lead: 'Eine Auswahl unserer Arbeiten, von handgebundenen Sträußen über Event-Floristik bis zu Installationen. Sie zeigen Stil, Größe und Atmosphäre.',
+    serien: [
+      { id: 'tisch', title: 'Am rosa Tisch', line: 'Einzelne Stiele und kleine Arrangements vor ruhigem Grund. Studien zu Linie, Gewicht und Leere.' },
+      { id: 'sockel', title: 'Auf dem Sockel', line: 'Arrangements, die von allen Seiten gesehen werden wollen. Höhe, Überhang, Asymmetrie.' },
+      { id: 'studio183', title: 'Studio 183, Oktober 2025', line: 'Eine Installation aus Tillandsien und Orchideen bei Studio 183, vom Aufbau bis zum fertigen Raum.' },
+      { id: 'raeume', title: 'In Räumen', line: 'Blumen dort, wo sie stehen: im Salon, am Empfang, in der Halle.' },
+      { id: 'nah', title: 'Aus der Nähe', line: 'Sträuße in der Hand, Blüten im Detail, Samenstände und Ranken.' },
+    ],
+    bild: 'Bild',
   },
   abo: {
     metaTitle: 'Blumen-Abo Berlin für Geschäftskunden — Lilac & Bergamot',

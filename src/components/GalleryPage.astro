@@ -6,38 +6,56 @@ import { getLangFromUrl, useTranslations } from '../i18n/index.js';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang).impressionen;
 
-const gallery = getNumberedImages('impressionen', 40).map((src, i) => ({
-  src,
-  alt: `Lilac & Bergamot ${i + 1}`,
-  tall: i % 3 === 0,
-}));
+// Serien: Bilder heißen public/images/impressionen-<id>-1.jpg, -2.jpg …
+// Neue Serie: Eintrag in src/i18n/de.js und en.js unter impressionen.serien ergänzen.
+const serien = (t.serien || [])
+  .map((s) => ({ ...s, images: getNumberedImages(`impressionen-${s.id}`, 60) }))
+  .filter((s) => s.images.length > 0);
 ---
 <Base title={t.metaTitle} description={t.metaDescription} path="/impressionen/">
   <section class="ed-head">
     <span class="eyebrow" data-reveal>{t.eyebrow}</span>
     <h1 data-reveal style="--reveal-delay:80ms">{t.h1}</h1>
     <p class="lead" data-reveal style="--reveal-delay:160ms">{t.lead}</p>
+    <nav class="serien-nav" data-reveal style="--reveal-delay:220ms">
+      {serien.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+    </nav>
   </section>
 
-  <section class="container gallery">
-    {gallery.map((img, i) => (
-      <figure class={`tile ${img.tall ? 'tall' : ''}`} data-reveal style={`--reveal-delay:${(i % 3) * 90}ms`}>
-        <img src={img.src} alt={img.alt} loading="lazy" />
-      </figure>
-    ))}
-  </section>
+  {serien.map((s, k) => (
+    <section class="container serie" id={s.id}>
+      <header class="serie-head" data-reveal>
+        <span class="serie-nr">{String(k + 1).padStart(2, '0')}</span>
+        <h2>{s.title}</h2>
+        <p>{s.line}</p>
+      </header>
+      <div class="gallery">
+        {s.images.map((src, i) => (
+          <figure class="tile" data-reveal style={`--reveal-delay:${(i % 3) * 90}ms`}>
+            <img src={src} alt={`${s.title}, ${t.bild} ${i + 1}`} loading="lazy" />
+          </figure>
+        ))}
+      </div>
+    </section>
+  ))}
 
   <ContactCTA />
 </Base>
 
 <style>
-  .page-head { padding-block: var(--sp-2xl) var(--sp-lg); }
   .lead { font-size: 1.15rem; color: var(--text-soft); max-width: 60ch; }
-  .gallery { columns: 3; column-gap: var(--sp-md); padding-bottom: var(--sp-2xl); }
-  .tile { break-inside: avoid; margin-bottom: var(--sp-md); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-soft); }
+  .serien-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: var(--sp-md); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .serien-nav a { color: var(--text-soft); text-decoration: none; border-bottom: 1px solid var(--linie-flieder); padding-bottom: 0.15rem; }
+  .serien-nav a:hover { color: var(--pflaume); }
+  .serie { padding-bottom: var(--sp-2xl); scroll-margin-top: 6rem; }
+  .serie-head { display: grid; grid-template-columns: auto 1fr; column-gap: 1.2rem; align-items: baseline; padding-top: var(--sp-md); border-top: 1px solid var(--linie-flieder); margin-bottom: var(--sp-lg); }
+  .serie-nr { font-family: var(--serif); font-size: 1.1rem; color: var(--accent); }
+  .serie-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--pflaume); margin: 0; }
+  .serie-head p { grid-column: 2; margin-top: 0.5rem; color: var(--text-soft); max-width: 60ch; }
+  .gallery { columns: 3; column-gap: var(--sp-md); }
+  .tile { break-inside: avoid; margin: 0 0 var(--sp-md); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-soft); }
   .tile img { width: 100%; height: auto; display: block; transition: transform 0.8s cubic-bezier(0.22,1,0.36,1); }
   .tile:hover img { transform: scale(1.05); }
-  .tile.tall img { height: 420px; aspect-ratio: 3/4; object-fit: cover; }
   @media (max-width: 900px) { .gallery { columns: 2; } }
-  @media (max-width: 560px) { .gallery { columns: 1; } }
+  @media (max-width: 560px) { .gallery { columns: 1; } .serie-head { grid-template-columns: 1fr; } .serie-head p { grid-column: 1; } }
 </style>
