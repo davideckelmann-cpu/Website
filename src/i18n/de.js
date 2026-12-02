@@ -121,6 +121,9 @@ export const de = {
     beginn: 'Gewünschter Beginn, z. B. Januar 2027',
     nachrichtAbo: 'Erzählen Sie uns von Ihren Räumen (optional)',
     subjectAbo: 'Neue Abo-Anfrage über lilac-bergamot.com',
+    sending: 'Wird gesendet …',
+    ok: 'Vielen Dank. Ihre Nachricht ist bei uns eingegangen, wir melden uns bald.',
+    err: 'Beim Senden gab es ein Problem. Bitte versuchen Sie es später erneut oder schreiben Sie an hello@lilac-bergamot.com.',
   },
   impressionen: {
     metaTitle: 'Impressionen — Lilac & Bergamot, Floristik in Berlin',

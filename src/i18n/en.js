@@ -121,6 +121,9 @@ export const en = {
     beginn: 'Preferred start, e.g. January 2027',
     nachrichtAbo: 'Tell us about your space (optional)',
     subjectAbo: 'New subscription enquiry via lilac-bergamot.com',
+    sending: 'Sending …',
+    ok: 'Thank you. Your message has reached us and we will be in touch soon.',
+    err: 'Something went wrong while sending. Please try again later or write to hello@lilac-bergamot.com.',
   },
   impressionen: {
     metaTitle: 'Gallery — Lilac & Bergamot, Floristry in Berlin',

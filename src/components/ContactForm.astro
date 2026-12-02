@@ -8,7 +8,7 @@ const lang = getLangFromUrl(Astro.url);
 const f = useTranslations(lang).form;
 const L = (p) => localizePath(p, lang);
 ---
-<form class={`cf-form ${onDark ? "on-dark" : ""}`} data-web3form>
+<form class={`cf-form ${onDark ? "on-dark" : ""}`} data-web3form data-msg-sending={f.sending} data-msg-ok={f.ok} data-msg-err={f.err}>
   <input type="hidden" name="access_key" value={ACCESS_KEY} />
   <input type="hidden" name="subject" value={abo ? f.subjectAbo : f.subject} />
   <input type="hidden" name="from_name" value="Lilac & Bergamot Website" />
@@ -130,7 +130,7 @@ const L = (p) => localizePath(p, lang);
 
       btn.disabled = true;
       const original = btn.textContent;
-      btn.textContent = 'Wird gesendet …';
+      btn.textContent = form.dataset.msgSending || '…';
 
       try {
         const data = Object.fromEntries(new FormData(form));
@@ -141,14 +141,14 @@ const L = (p) => localizePath(p, lang);
         });
         const json = await res.json();
         if (json.success) {
-          status.textContent = 'Vielen Dank! Ihre Nachricht ist bei uns eingegangen – wir melden uns bald.';
+          status.textContent = form.dataset.msgOk || '';
           status.className = 'cf-status ok';
           form.reset();
         } else {
           throw new Error(json.message || 'Fehler');
         }
       } catch (err) {
-        status.textContent = 'Es gab ein Problem beim Senden. Bitte versuchen Sie es später erneut oder schreiben Sie an hello@lilac-bergamot.com.';
+        status.textContent = form.dataset.msgErr || '';
         status.className = 'cf-status err';
       } finally {
         btn.disabled = false;
