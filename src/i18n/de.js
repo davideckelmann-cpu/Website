@@ -79,6 +79,7 @@ export const de = {
     ],
   },
   ueberUns: {
+    cashewAlt: 'Cashew, unser Pudel, liegt im Studio vor einem Regal mit Vasen',
     hauptbildAlt: 'Flieder und Zitronen in einer dunklen Schale',
     zweitbildAlt: 'Ranunkel und Tulpe, einzeln in eine flache Schale gesteckt',
     leisteAlt: ['David Eckelmann steckt Orchideen bei Studio 183', 'Aufgesprungene Samenkapsel der Seidenpflanze', 'Arrangement auf einem Sockel, Schatten auf Beton', 'Beleuchteter Baum auf Moos in einem Showroom'],

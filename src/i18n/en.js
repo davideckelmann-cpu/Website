@@ -79,6 +79,7 @@ export const en = {
     ],
   },
   ueberUns: {
+    cashewAlt: 'Cashew, our poodle, lying in the studio in front of a shelf of vases',
     hauptbildAlt: 'Lilac and lemons in a dark bowl',
     zweitbildAlt: 'Ranunculus and tulip set singly in a shallow dish',
     leisteAlt: ['David Eckelmann arranging orchids at Studio 183', 'Open seed pod of the balloon plant', 'Arrangement on a plinth, shadows on concrete', 'Lit tree on moss in a showroom'],

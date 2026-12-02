@@ -11,6 +11,7 @@ const hauptbild = getSingleImage('ueber-uns');
 const weitere = getNumberedImages('ueber-uns', 12);
 const zweitbild = weitere[0] || null;
 const leiste = weitere.slice(1);
+const cashew = getSingleImage('ueber-uns-cashew');
 ---
 <Base title={t.metaTitle} description={t.metaDescription} path="/ueber-uns/">
   <section class="container page-head">
@@ -47,8 +48,13 @@ const leiste = weitere.slice(1);
   </section>
 
   <!-- 3) Arbeitsweise & Team -->
-  <section class="container story-text">
-    <div class="story-copy" data-reveal>
+  <section class={`container ${cashew ? 'story' : 'story-text'}`}>
+    {cashew && (
+      <div class="story-media" data-reveal>
+        <img src={cashew} alt={t.cashewAlt || 'Cashew'} loading="lazy" onerror="this.closest('.story-media').style.display='none'" />
+      </div>
+    )}
+    <div class="story-copy" data-reveal style="--reveal-delay:120ms">
       <p>{t.story3a}</p>
       <p set:html={t.story3b} />
       <p class="signature gross">{t.story3sig}</p>
