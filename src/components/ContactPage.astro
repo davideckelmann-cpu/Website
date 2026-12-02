@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import ContactForm from './ContactForm.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/index.js';
 const lang = getLangFromUrl(Astro.url);
+const ui = useTranslations(lang);
+const topics = [...ui.angebotIndex.categories, ...ui.eventsIndex.categories].map((c) => ({ h: c.h, href: c.href }));
 const t = useTranslations(lang).kontakt;
 ---
 <Base title={t.metaTitle} description={t.metaDescription} path="/kontakt/">
@@ -21,7 +23,7 @@ const t = useTranslations(lang).kontakt;
     </div>
 
     <div class="form-wrap" data-reveal style="--reveal-delay:120ms">
-      <ContactForm />
+      <ContactForm topics={topics} />
       <p class="form-note">{t.formNote}</p>
     </div>
   </section>

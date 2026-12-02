@@ -3,7 +3,13 @@ import ContactForm from './ContactForm.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/index.js';
 const { compact = false, abo = false, models = [], text = null } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang).cta;
+const ui = useTranslations(lang);
+const t = ui.cta;
+// Themen für „Worum geht es?“ aus den Übersichten Angebot und Events
+const cats = [...ui.angebotIndex.categories, ...ui.eventsIndex.categories];
+const topics = cats.map((c) => ({ h: c.h, href: c.href }));
+const here = Astro.url.pathname.replace(/^\/en(?=\/)/, '');
+const topic = (cats.find((c) => c.href === here) || {}).h || null;
 ---
 <section id="anfrage" class={`cta-band ${compact ? 'compact' : ''}`}>
   <div class="container cta-inner" data-reveal>
@@ -17,7 +23,7 @@ const t = useTranslations(lang).cta;
       </div>
     </div>
     <div class="cta-form">
-      <ContactForm compact={true} onDark={true} abo={abo} models={models} />
+      <ContactForm compact={true} onDark={true} abo={abo} models={models} topics={topics} topic={topic} />
     </div>
   </div>
 </section>

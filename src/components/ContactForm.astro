@@ -2,16 +2,25 @@
 // Wiederverwendbares Kontaktformular (Web3Forms).
 import { getLangFromUrl, useTranslations, localizePath } from '../i18n/index.js';
 // abo: zusätzliche Felder für die Abo-Seite (Modell, Lieferort, Beginn)
-const { compact = false, onDark = false, abo = false, models = [] } = Astro.props;
+// topics: Auswahl „Worum geht es?“, topic: vorausgewähltes Thema
+const { compact = false, onDark = false, abo = false, models = [], topics = [], topic = null } = Astro.props;
 const ACCESS_KEY = "799b7099-e75e-4b32-b151-9f7a2c7e13e2"; // Web3Forms Key (aktiv)
 const lang = getLangFromUrl(Astro.url);
 const f = useTranslations(lang).form;
 const L = (p) => localizePath(p, lang);
+const ui = useTranslations(lang);
+// Art des Anliegens steuert die Zusatzfelder
+const typeOf = (href = '') => href.includes('trauerfloristik') ? 'trauer' : href.startsWith('/events/') ? 'event' : href.includes('straeusse') ? 'strauss' : '';
+const topicList = topics.map((t) => ({ ...t, type: typeOf(t.href) }));
+const activeType = (topicList.find((t) => t.h === topic) || {}).type || '';
+const sizes = (ui.straeusse && ui.straeusse.sizes) || [];
+const seite = Astro.url.pathname;
 ---
 <form class={`cf-form ${onDark ? "on-dark" : ""}`} data-web3form data-msg-sending={f.sending} data-msg-ok={f.ok} data-msg-err={f.err}>
   <input type="hidden" name="access_key" value={ACCESS_KEY} />
   <input type="hidden" name="subject" value={abo ? f.subjectAbo : f.subject} />
   <input type="hidden" name="from_name" value="Lilac & Bergamot Website" />
+  <input type="hidden" name="Seite" value={seite} />
   <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" />
 
   {!compact && (
@@ -37,7 +46,44 @@ const L = (p) => localizePath(p, lang);
       <input class="field" type="text" name="Gewünschter Beginn" placeholder={f.beginn} />
     </>
   )}
-  <textarea class="field" name="Nachricht" rows={abo ? 3 : (compact ? 4 : 6)} placeholder={abo ? f.nachrichtAbo : f.nachricht} required={!abo}></textarea>
+  {!abo && topics.length > 0 && (
+    <>
+      <label class="cf-label" for="cf-thema">{f.thema}</label>
+      <select class="field cf-select" id="cf-thema" name="Anliegen" data-topic-select>
+        {topicList.map((t) => <option value={t.h} data-type={t.type} selected={t.h === topic}>{t.h}</option>)}
+        <option value={f.themaOther} data-type="" selected={!topic}>{f.themaOther}</option>
+      </select>
+
+      <div class="cf-group" data-group="event" hidden={activeType !== 'event'}>
+        <input class="field" type="text" name="Datum" placeholder={f.datumEvent} disabled={activeType !== 'event'} />
+        <input class="field" type="text" name="Ort" placeholder={f.ort} disabled={activeType !== 'event'} />
+        <input class="field" type="text" inputmode="numeric" name="Gäste" placeholder={f.gaeste} disabled={activeType !== 'event'} />
+        <label class="cf-label" for="cf-budget">{f.budget}</label>
+        <select class="field cf-select" id="cf-budget" name="Budget" disabled={activeType !== 'event'}>
+          {f.budgets.map((b) => <option value={b}>{b}</option>)}
+        </select>
+      </div>
+
+      <div class="cf-group" data-group="strauss" hidden={activeType !== 'strauss'}>
+        <label class="cf-label" for="cf-groesse">{f.groesse}</label>
+        <select class="field cf-select" id="cf-groesse" name="Größe" disabled={activeType !== 'strauss'}>
+          {sizes.map((s) => <option value={`${s.name} · ${s.price}`}>{s.name} · {s.price}</option>)}
+        </select>
+        <input class="field" type="text" name="Wunschtermin" placeholder={f.wunschtermin} disabled={activeType !== 'strauss'} />
+        <label class="cf-label" for="cf-uebergabe">{f.uebergabe}</label>
+        <select class="field cf-select" id="cf-uebergabe" name="Lieferung oder Abholung" disabled={activeType !== 'strauss'}>
+          {f.uebergaben.map((u) => <option value={u}>{u}</option>)}
+        </select>
+      </div>
+
+      <div class="cf-group" data-group="trauer" hidden={activeType !== 'trauer'}>
+        <input class="field" type="text" name="Datum der Trauerfeier" placeholder={f.datumTrauer} disabled={activeType !== 'trauer'} />
+        <input class="field" type="text" name="Ort der Trauerfeier" placeholder={f.ort} disabled={activeType !== 'trauer'} />
+      </div>
+    </>
+  )}
+  <input class="field" type="tel" name="Telefon" placeholder={f.telefon} autocomplete="tel" />
+  <textarea class="field" name="Nachricht" rows={abo || activeType ? 3 : (compact ? 4 : 6)} placeholder={abo ? f.nachrichtAbo : (activeType ? f.nachrichtOptional : f.nachricht)} required={!abo && !activeType} data-msg-default={f.nachricht} data-msg-optional={f.nachrichtOptional}></textarea>
 
   <label class="cf-consent">
     <input type="checkbox" name="Einwilligung" required />
@@ -59,6 +105,8 @@ const L = (p) => localizePath(p, lang);
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
   .field::placeholder { color: var(--text-muted); }
+  .cf-group { display: flex; flex-direction: column; gap: var(--sp-sm); }
+  .cf-group[hidden] { display: none; }
   .cf-label { font-size: 0.85rem; color: var(--text-soft); margin-bottom: -0.4rem; }
   .cf-select {
     -webkit-appearance: none; appearance: none; cursor: pointer;
@@ -111,6 +159,37 @@ const L = (p) => localizePath(p, lang);
 </style>
 
 <script>
+  // Zusatzfelder passend zum gewählten Anliegen ein- und ausblenden
+  function syncGroups(select) {
+    const form = select.closest('form');
+    const opt = select.options[select.selectedIndex];
+    const type = opt ? opt.getAttribute('data-type') || '' : '';
+    form.querySelectorAll('[data-group]').forEach((g) => {
+      const on = g.getAttribute('data-group') === type;
+      g.hidden = !on;
+      g.querySelectorAll('input, select').forEach((el) => { el.disabled = !on; });
+    });
+    const msg = form.querySelector('textarea[name="Nachricht"]');
+    if (msg) {
+      msg.required = !type;
+      msg.placeholder = type ? msg.dataset.msgOptional : msg.dataset.msgDefault;
+    }
+  }
+  document.querySelectorAll('[data-topic-select]').forEach((select) => {
+    select.addEventListener('change', () => syncGroups(select));
+  });
+
+  // Links mit data-pick-topic wählen das Thema im Formular vor
+  document.querySelectorAll('[data-pick-topic]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const select = document.querySelector('[data-topic-select]');
+      if (!select) return;
+      select.value = link.getAttribute('data-pick-topic');
+      syncGroups(select);
+      setTimeout(() => select.focus({ preventScroll: true }), 400);
+    });
+  });
+
   document.querySelectorAll('form[data-web3form]').forEach((form) => {
     const status = form.querySelector('[data-status]');
     const btn = form.querySelector('.cf-submit');
@@ -144,6 +223,8 @@ const L = (p) => localizePath(p, lang);
           status.textContent = form.dataset.msgOk || '';
           status.className = 'cf-status ok';
           form.reset();
+          const ts = form.querySelector('[data-topic-select]');
+          if (ts) syncGroups(ts);
         } else {
           throw new Error(json.message || 'Fehler');
         }
