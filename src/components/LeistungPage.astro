@@ -118,6 +118,8 @@ const faqJson = faq.length > 0 ? {
     </section>
   )}
 
+  <slot />
+
   {services.length > 0 && (
     <section class="container lp-services">
       <h2 data-reveal>{ui.leistung.services}</h2>

@@ -1,0 +1,91 @@
+---
+// Veröffentlichung: Purple Haze, Ausgabe 012 – Cover und Strecke „Flowers as Humans“
+// Bilder liegen in public/images/presse/
+import { getLangFromUrl } from '../i18n/index.js';
+const lang = getLangFromUrl(Astro.url);
+const de = lang === 'de';
+const base = '/images/presse/purplehaze-012-';
+const t = de ? {
+  eyebrow: 'Veröffentlicht',
+  h2: 'Purple Haze, Ausgabe 012',
+  text: 'Für die Strecke „Flowers as Humans“ im Teil „I can buy myself flowers“ haben wir gemeinsam mit Studio 183 Blumen wie Figuren behandelt: getragen, gehalten, zwischen den Zähnen. Konzept und florale Gestaltung kamen aus unserem Studio.',
+  cover: 'Titelseite von Purple Haze 012: Model in gemustertem Kleid, ein Strauß hinter dem Rücken',
+  open: 'Doppelseite groß ansehen',
+  credits: [
+    ['Konzept', '@justyism, Lilac & Bergamot'],
+    ['Florale Gestaltung', 'David Eckelmann, Lilac & Bergamot'],
+    ['Styling & Art Direction', 'Mali Pedeferri, Studio 183'],
+    ['Fotografie', 'Inna Malinovaya'],
+  ],
+  spreads: [
+    ['110', 'Eröffnungsseite des Teils „I can buy myself flowers“'],
+    ['111', 'Auftakt der Strecke „Flowers as Humans“, Model mit Strauß hinter dem Rücken'],
+    ['112', 'Model mit einer Chrysanthemenblüte vor dem Mund, daneben Model mit violetten Blütenrispen'],
+    ['113', 'Model hinter einem Monstera-Blatt mit Rosen'],
+    ['114', 'Model mit Anthurien und Rosen, daneben Model in roten Stiefeln mit Monstera'],
+    ['115', 'Model mit weißen Blüten zwischen den Zähnen, daneben Model im Blumenkleid mit Moos'],
+  ],
+} : {
+  eyebrow: 'Published',
+  h2: 'Purple Haze, issue 012',
+  text: 'For the story “Flowers as Humans” in the “I can buy myself flowers” section, we worked with Studio 183 to treat flowers like figures: worn, held, caught between the teeth. Concept and floral design came from our studio.',
+  cover: 'Cover of Purple Haze 012: model in a patterned dress holding a bouquet behind her back',
+  open: 'View spread in full size',
+  credits: [
+    ['Concept', '@justyism, Lilac & Bergamot'],
+    ['Floral design', 'David Eckelmann, Lilac & Bergamot'],
+    ['Styling & art direction', 'Mali Pedeferri, Studio 183'],
+    ['Photography', 'Inna Malinovaya'],
+  ],
+  spreads: [
+    ['110', 'Opening page of the “I can buy myself flowers” section'],
+    ['111', 'Opening of the story “Flowers as Humans”, model with a bouquet behind her back'],
+    ['112', 'Model with a chrysanthemum bloom in front of her mouth, beside her a model with violet flower spikes'],
+    ['113', 'Model behind a monstera leaf with roses'],
+    ['114', 'Model with anthuriums and roses, beside her a model in red boots with monstera'],
+    ['115', 'Model with white blooms between her teeth, beside her a model in a floral dress with moss'],
+  ],
+};
+---
+<section class="container presse">
+  <div class="presse-head">
+    <figure class="presse-cover" data-reveal>
+      <img src={`${base}cover.jpg`} alt={t.cover} width="1200" height="1528" loading="lazy" />
+    </figure>
+    <div class="presse-copy" data-reveal style="--reveal-delay:120ms">
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h2>{t.h2}</h2>
+      <p>{t.text}</p>
+      <dl class="presse-credits">
+        {t.credits.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+      </dl>
+    </div>
+  </div>
+  <div class="presse-spreads">
+    {t.spreads.map(([n, alt], i) => (
+      <a href={`${base}${n}.jpg`} target="_blank" rel="noopener" class="spread" data-reveal style={`--reveal-delay:${(i % 2) * 90}ms`} aria-label={`${t.open}: ${alt}`}>
+        <img src={`${base}${n}.jpg`} alt={alt} width="2000" height="1273" loading="lazy" />
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .presse { padding-bottom: var(--sp-2xl); }
+  .presse-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: end; margin-bottom: var(--sp-xl); }
+  .presse-cover { margin: 0; }
+  .presse-cover img { display: block; width: 100%; height: auto; }
+  .presse-copy h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin: 0.4rem 0 var(--sp-sm); }
+  .presse-copy p { font-size: 1.05rem; color: var(--text-soft); max-width: 52ch; }
+  .presse-credits { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.2rem; margin-top: var(--sp-md); padding-top: var(--sp-sm); border-top: 1px solid var(--linie-flieder); font-size: 0.88rem; }
+  .presse-credits dt { color: var(--text-muted); }
+  .presse-credits dd { margin: 0; color: var(--text-soft); }
+  .presse-spreads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-md); }
+  .spread { display: block; }
+  .spread img { display: block; width: 100%; height: auto; box-shadow: 0 1px 0 rgba(0,0,0,0.04); }
+  @media (max-width: 760px) {
+    .presse-head { grid-template-columns: 1fr; }
+    .presse-cover { max-width: 420px; }
+    .presse-spreads { grid-template-columns: 1fr; }
+  }
+</style>
