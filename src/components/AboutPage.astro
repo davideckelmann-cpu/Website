@@ -22,7 +22,7 @@ const leiste = weitere.slice(1);
   <section class="container story">
     {hauptbild && (
       <div class="story-media" data-reveal>
-        <img src={hauptbild} alt="Lilac & Bergamot" loading="lazy" onerror="this.closest('.story-media').style.display='none'" />
+        <img src={hauptbild} alt={t.hauptbildAlt || "Lilac & Bergamot"} loading="lazy" onerror="this.closest('.story-media').style.display='none'" />
       </div>
     )}
     <div class="story-copy" data-reveal style="--reveal-delay:120ms">
@@ -41,7 +41,7 @@ const leiste = weitere.slice(1);
     </div>
     {zweitbild && (
       <div class="story-media" data-reveal style="--reveal-delay:120ms">
-        <img src={zweitbild} alt="Lilac & Bergamot" loading="lazy" onerror="this.closest('.story-media').style.display='none'" />
+        <img src={zweitbild} alt={t.zweitbildAlt || "Lilac & Bergamot"} loading="lazy" onerror="this.closest('.story-media').style.display='none'" />
       </div>
     )}
   </section>
@@ -60,7 +60,7 @@ const leiste = weitere.slice(1);
     <section class="container foto-leiste" data-reveal>
       {leiste.map((src, i) => (
         <figure>
-          <img src={src} alt={`Lilac & Bergamot ${i + 1}`} loading="lazy" onerror="this.closest('figure').style.display='none'" />
+          <img src={src} alt={(t.leisteAlt && t.leisteAlt[i]) || `Lilac & Bergamot ${i + 1}`} loading="lazy" onerror="this.closest('figure').style.display='none'" />
         </figure>
       ))}
     </section>
