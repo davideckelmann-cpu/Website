@@ -146,7 +146,7 @@ export const de = {
   },
   impressionen: {
     metaTitle: 'Impressionen — Lilac & Bergamot, Floristik in Berlin',
-    metaDescription: 'Eine Auswahl unserer Arbeiten in Berlin: Sträuße, Event-Floristik und Installationen.',
+    metaDescription: 'Arbeiten von Lilac & Bergamot in Berlin, in Serien gezeigt: Arrangements auf dem Sockel, Installationen bei Studio 183, Blumen in Räumen und Sträuße aus der Nähe.',
     eyebrow: 'Impressionen',
     h1: 'Ein Eindruck unserer Arbeit',
     lead: 'Eine Auswahl unserer Arbeiten, von handgebundenen Sträußen über Event-Floristik bis zu Installationen. Sie zeigen Stil, Größe und Atmosphäre.',

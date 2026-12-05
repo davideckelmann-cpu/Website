@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import imgDims from './integrations/img-dims.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -8,6 +9,9 @@ export default defineConfig({
 
   // Statische Ausgabe (wird als Dateien nach dist/ gebaut und zu Bunny geladen)
   output: 'static',
+
+  // ergänzt nach dem Build width/height an allen Bildern (gegen Layout-Springen)
+  integrations: [imgDims()],
 
   // Die Seiten-URLs enden auf "/" (z. B. /abo/, /angebot/salons/).
   // 'always' hält das konsistent und vermeidet doppelte URLs / Redirect-Probleme.

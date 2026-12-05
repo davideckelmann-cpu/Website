@@ -17,7 +17,7 @@ export const kategorienDe = {
     ],
   },
   salons: {
-    title: 'Blumen für Salons in Berlin | Friseure & Concept Stores — Lilac & Bergamot',
+    title: 'Blumen für Salons & Friseure in Berlin — Lilac & Bergamot',
     description: 'Blumenarrangements für Friseursalons, Beauty-Studios und Concept Stores in Berlin, regelmäßig im Abo geliefert. Saisonal und auf Ihr Raumkonzept abgestimmt.',
     cluster: 'Salons', clusterLabel: 'Angebot', clusterHref: '/angebot/',
     h1: 'Blumen für Salons und Concept Stores',

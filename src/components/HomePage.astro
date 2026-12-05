@@ -32,8 +32,8 @@ const leistungen = t.home.leistungen.map((l, i) => ({
       <h1 data-reveal style="--reveal-delay:100ms">{t.home.h1_line1}<br>{t.home.h1_line2}<br><em>{t.home.h1_em}</em></h1>
     </div>
     {hero && (
-      <figure class="v-hero-img" data-reveal style="--reveal-delay:220ms">
-        <img src={hero} alt={t.home.heroAlt} loading="eager" />
+      <figure class="v-hero-img">
+        <img src={hero} alt={t.home.heroAlt} loading="eager" fetchpriority="high" decoding="async" />
       </figure>
     )}
   </section>

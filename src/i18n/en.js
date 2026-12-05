@@ -146,7 +146,7 @@ export const en = {
   },
   impressionen: {
     metaTitle: 'Gallery — Lilac & Bergamot, Floristry in Berlin',
-    metaDescription: 'A selection of our work in Berlin: bouquets, event floristry and installations.',
+    metaDescription: 'Work by Lilac & Bergamot in Berlin, shown in series: arrangements on plinths, installations at Studio 183, flowers in rooms and bouquets up close.',
     eyebrow: 'Gallery',
     h1: 'A glimpse of our work',
     lead: 'A selection of our work, from hand-tied bouquets to event floristry and installations. They show style, scale and atmosphere.',

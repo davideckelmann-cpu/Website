@@ -81,7 +81,7 @@ const faqJson = faq.length > 0 ? {
   })),
 } : null;
 ---
-<Base title={title} description={description} path={path} image={image}>
+<Base title={title} description={description} path={path} image={image || (autoImages[0] && (autoImages[0].src || autoImages[0])) || autoImage || undefined}>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJson)} />
   {faqJson && <script type="application/ld+json" set:html={JSON.stringify(faqJson)} />}
 

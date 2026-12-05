@@ -2,7 +2,7 @@
 // Key = URL slug (same as German, URLs stay identical under /en/).
 export const kategorienEn = {
   praxen: {
-    title: 'Flowers for Medical Practices in Berlin | Subscription — Lilac & Bergamot',
+    title: 'Flowers for Medical Practices in Berlin — Lilac & Bergamot',
     description: 'Flowers for medical practices, therapy rooms and waiting areas in Berlin. By subscription from €135 per month, with consultation, delivery and vessel service.',
     cluster: 'Practices', clusterLabel: 'Services', clusterHref: '/angebot/',
     h1: 'Flowers for practices in Berlin',
@@ -17,7 +17,7 @@ export const kategorienEn = {
     ],
   },
   salons: {
-    title: 'Flowers for Salons in Berlin | Hairdressers & Concept Stores — Lilac & Bergamot',
+    title: 'Flowers for Salons & Concept Stores Berlin — Lilac & Bergamot',
     description: 'Flower arrangements for hair salons, beauty studios and concept stores in Berlin, delivered regularly by subscription. Seasonal and matched to your interior.',
     cluster: 'Salons', clusterLabel: 'Services', clusterHref: '/angebot/',
     h1: 'Flowers for salons and concept stores',

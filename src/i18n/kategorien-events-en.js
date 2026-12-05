@@ -27,7 +27,7 @@ export const kategorienEventsEn = {
     faq: [],
   },
   hochzeiten: {
-    title: 'Wedding Floristry Berlin | Bridal Bouquet & Table Flowers — Lilac & Bergamot',
+    title: 'Wedding Flowers Berlin: Bouquet & Tables — Lilac & Bergamot',
     description: 'Wedding floristry in Berlin: from the bridal bouquet to table flowers and floral installations. Seasonal and matched to your day.',
     cluster: 'Weddings', clusterLabel: 'Events', clusterHref: '/events/',
     h1: 'Every wedding tells its own story',

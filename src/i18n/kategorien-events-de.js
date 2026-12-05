@@ -27,7 +27,7 @@ export const kategorienEventsDe = {
     faq: [],
   },
   hochzeiten: {
-    title: 'Hochzeitsfloristik Berlin | Brautstrauß & Tischblumen — Lilac & Bergamot',
+    title: 'Hochzeitsfloristik Berlin: Brautstrauß — Lilac & Bergamot',
     description: 'Hochzeitsfloristik in Berlin: vom Brautstrauß über Tischblumen bis zu floralen Installationen. Saisonal gebunden und abgestimmt auf euren Tag.',
     cluster: 'Hochzeiten', clusterLabel: 'Events', clusterHref: '/events/',
     h1: 'Jede Hochzeit erzählt eine eigene Geschichte',

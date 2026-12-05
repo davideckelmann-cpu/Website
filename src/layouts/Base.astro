@@ -19,6 +19,7 @@ const lang = getLangFromUrl(Astro.url);
 const cleanPath = path || '/';
 const canonical = new URL(localizePath(cleanPath, lang), SITE).href;
 const ogImage = new URL(image, SITE).href;
+const SITE_ROOT = SITE.href.replace(/\/+$/, '');
 // hreflang: beide Sprachvarianten + x-default (zeigt auf Deutsch).
 const hrefDe = new URL(localizePath(cleanPath, 'de'), SITE).href;
 const hrefEn = new URL(localizePath(cleanPath, 'en'), SITE).href;
@@ -51,8 +52,11 @@ const hrefEn = new URL(localizePath(cleanPath, 'en'), SITE).href;
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={title} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'de_DE'} />
+  <meta property="og:locale:alternate" content={lang === 'en' ? 'de_DE' : 'en_GB'} />
+  <meta property="og:site_name" content="Lilac & Bergamot" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -65,21 +69,52 @@ const hrefEn = new URL(localizePath(cleanPath, 'en'), SITE).href;
   <!-- Local business structured data (helps local SEO) -->
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "Florist",
-    "name": "Lilac & Bergamot",
-    "image": ogImage,
-    "description": description,
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Berliner Allee 121",
-      "postalCode": "13088",
-      "addressLocality": "Berlin",
-      "addressCountry": "DE"
-    },
-    "telephone": "+49 30 62904677",
-    "email": "hello@lilac-bergamot.com",
-    "url": canonical,
-    "areaServed": "Berlin"
+    "@graph": [
+      {
+        "@type": "Florist",
+        "@id": SITE_ROOT + "/#business",
+        "name": "Lilac & Bergamot",
+        "url": SITE_ROOT + "/",
+        "logo": SITE_ROOT + "/favicon-512.png",
+        "image": [SITE_ROOT + "/images/hero.jpg", SITE_ROOT + "/images/events.jpg"],
+        "description": lang === 'en'
+          ? "Floral design studio in Berlin: flower subscriptions for businesses, event and wedding floristry, scenography, funeral flowers and hand-tied bouquets."
+          : "Studio für florale Gestaltung in Berlin: Blumen-Abos für Geschäftskunden, Event- und Hochzeitsfloristik, Szenografie, Trauerfloristik und handgebundene Sträuße.",
+        "founder": { "@type": "Person", "name": "David Eckelmann" },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Berliner Allee 121",
+          "postalCode": "13088",
+          "addressLocality": "Berlin",
+          "addressRegion": "Berlin",
+          "addressCountry": "DE"
+        },
+        "telephone": "+49 30 62904677",
+        "email": "hello@lilac-bergamot.com",
+        "areaServed": { "@type": "City", "name": "Berlin" },
+        "knowsLanguage": ["de", "en"],
+        "sameAs": ["https://www.instagram.com/lilac_bergamot/"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": SITE_ROOT + "/#website",
+        "url": SITE_ROOT + "/",
+        "name": "Lilac & Bergamot",
+        "inLanguage": ["de", "en"],
+        "publisher": { "@id": SITE_ROOT + "/#business" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": canonical,
+        "url": canonical,
+        "name": title,
+        "description": description,
+        "inLanguage": lang,
+        "isPartOf": { "@id": SITE_ROOT + "/#website" },
+        "about": { "@id": SITE_ROOT + "/#business" },
+        "primaryImageOfPage": ogImage
+      }
+    ]
   })} />
 </head>
 <body>
