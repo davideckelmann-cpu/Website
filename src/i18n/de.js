@@ -205,6 +205,8 @@ export const de = {
       { name: 'Besondere Verbindung', desc: 'Eine Komposition, die wir vorher mit Ihnen besprechen. Großzügig, auf Wunsch mit Vase.', price: 'ab 120 €', img: '/images/produkte/strauss-besondere-verbindung.jpg' },
     ],
     note: 'Jeder Strauß entsteht aus dem Moment: aus der Jahreszeit, dem Anlass und dem Menschen, für den er gedacht ist. Sicher verpackt und direkt zu Ihnen oder zu Ihren Liebsten geliefert.',
+    faqH2: "Bestellung & Lieferung",
+    faq: [{"q": "Wie bestelle ich einen Strauß?", "a": "Über das Formular unten auf dieser Seite: Größe, Wunschtermin und Lieferung oder Abholung angeben. Wir melden uns innerhalb von 24 Stunden mit Bestätigung und Preis."}, {"q": "Wohin liefert ihr?", "a": "In ganz Berlin, nach Hause, ins Büro oder direkt zu der Person, die den Strauß bekommen soll. Die Lieferkosten nennen wir mit der Bestätigung."}, {"q": "Kann ich den Strauß abholen?", "a": "Ja, in unserem Studio in der Berliner Allee 121 in Weißensee. Den Zeitpunkt stimmen wir mit Ihnen ab."}, {"q": "Kann ich mir Blumen oder Farben wünschen?", "a": "Gern. Wir binden aus dem, was gerade Saison hat, und richten uns nach Ihren Farben und dem Anlass. Wenn eine Blume nicht zu bekommen ist, schlagen wir eine Alternative vor."}, {"q": "Wie bleibt der Strauß lange frisch?", "a": "Frisches, kühles Wasser, alle zwei Tage nachfüllen, die Stiele dabei schräg ein Stück anschneiden. Und kein Platz direkt neben der Heizung oder in der Sonne."}],
   },
   trauer: {
     metaTitle: 'Trauerfloristik Berlin — Lilac & Bergamot',

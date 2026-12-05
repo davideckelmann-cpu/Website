@@ -205,6 +205,8 @@ export const en = {
       { name: 'Special Bond', desc: 'A composition we plan with you beforehand. Generous, with a vase on request.', price: 'from €120', img: '/images/produkte/strauss-besondere-verbindung.jpg' },
     ],
     note: 'Every bouquet comes out of the moment: out of the season, the occasion and the person it is meant for. Safely packed and delivered straight to you or to the people close to you.',
+    faqH2: "Ordering & delivery",
+    faq: [{"q": "How do I order a bouquet?", "a": "Use the form at the bottom of this page: choose a size, your preferred date, and delivery or collection. We reply within 24 hours with confirmation and price."}, {"q": "Where do you deliver?", "a": "Anywhere in Berlin, to your home, your office or straight to the person receiving the bouquet. We state the delivery cost with the confirmation."}, {"q": "Can I collect the bouquet?", "a": "Yes, from our studio at Berliner Allee 121 in Weißensee. We agree on the time with you."}, {"q": "Can I ask for particular flowers or colours?", "a": "Of course. We bind from what is in season and follow your colours and the occasion. If a flower is not available, we suggest an alternative."}, {"q": "How do I keep the bouquet fresh for longer?", "a": "Fresh, cool water, topped up every two days, trimming the stems at an angle each time. And keep it away from radiators and direct sun."}],
   },
   trauer: {
     metaTitle: 'Funeral Floristry Berlin — Lilac & Bergamot',

@@ -60,10 +60,40 @@ const alts = t.bilderAlt || [];
     <p class="note" data-reveal>{t.note}</p>
   </section>
 
+  {t.faq && t.faq.length > 0 && (
+    <section class="container lp-faq">
+      <h2 data-reveal>{t.faqH2}</h2>
+      <div class="faq-list">
+        {t.faq.map((f, i) => (
+          <details data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+
   <ContactCTA />
+  {t.faq && t.faq.length > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": t.faq.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+    })} />
+  )}
 </Base>
 
 <style>
+  .lp-faq { padding-block: 0 var(--sp-2xl); }
+  .lp-faq > h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom: var(--sp-md); }
+  .faq-list { display: grid; max-width: 76ch; border-top: 1px solid var(--linie-flieder); }
+  .lp-faq details { border-bottom: 1px solid var(--linie-flieder); }
+  .lp-faq summary { padding: 1.3rem 0; cursor: pointer; font-family: var(--serif); font-size: 1.15rem; color: var(--pflaume); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .lp-faq summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; transition: transform 0.3s ease; }
+  .lp-faq details[open] summary::after { transform: rotate(45deg); }
+  .lp-faq summary::-webkit-details-marker { display: none; }
+  .lp-faq details p { padding: 0 0 1.3rem; color: var(--text-soft); }
   .page-icon { width: 88px; height: auto; margin-bottom: var(--sp-sm); }
   .intro { padding-bottom: var(--sp-xl); }
   .intro > div { max-width: 68ch; display: grid; gap: var(--sp-sm); }
