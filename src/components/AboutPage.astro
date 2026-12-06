@@ -34,31 +34,31 @@ const cashew = getSingleImage('ueber-uns-cashew');
     </div>
   </section>
 
-  <!-- 2) Arbeit & Haltung: Text links, Bild rechts -->
-  <section class="container story reverse">
-    <div class="story-copy" data-reveal>
-      <p>{t.story2a}</p>
-      <p set:html={t.story2b} />
-    </div>
+  <!-- 2) Arbeit & Haltung: Bild links, Text rechts -->
+  <section class="container story">
     {zweitbild && (
-      <div class="story-media" data-reveal style="--reveal-delay:120ms">
+      <div class="story-media" data-reveal>
         <img src={zweitbild} alt={t.zweitbildAlt || "Lilac & Bergamot"} loading="lazy" onerror="this.closest('.story-media').style.display='none'" />
       </div>
     )}
+    <div class="story-copy" data-reveal style="--reveal-delay:120ms">
+      <p>{t.story2a}</p>
+      <p set:html={t.story2b} />
+    </div>
   </section>
 
-  <!-- 3) Arbeitsweise & Team -->
-  <section class={`container ${cashew ? 'story' : 'story-text'}`}>
-    {cashew && (
-      <div class="story-media" data-reveal>
-        <img src={cashew} alt={t.cashewAlt || 'Cashew'} loading="lazy" onerror="this.closest('.story-media').style.display='none'" />
-      </div>
-    )}
-    <div class="story-copy" data-reveal style="--reveal-delay:120ms">
+  <!-- 3) Arbeitsweise & Team: Text links, Bild rechts -->
+  <section class={`container ${cashew ? 'story reverse' : 'story-text'}`}>
+    <div class="story-copy" data-reveal>
       <p>{t.story3a}</p>
       <p set:html={t.story3b} />
       <p class="signature gross">{t.story3sig}</p>
     </div>
+    {cashew && (
+      <div class="story-media" data-reveal style="--reveal-delay:120ms">
+        <img src={cashew} alt={t.cashewAlt || 'Cashew'} loading="lazy" onerror="this.closest('.story-media').style.display='none'" />
+      </div>
+    )}
   </section>
 
   <!-- 4) Foto-Bereich -->
