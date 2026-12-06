@@ -201,3 +201,6 @@ img { display: block; max-width: 100%; height: auto; }
 /* Editoriale Zeilen-Liste (Haarlinien statt Boxen) — z.B. für Preis-/Modellübersichten */
 .ed-rows { border-top: 1px solid var(--linie-flieder); }
 .ed-row { border-bottom: 1px solid var(--linie-flieder); padding-block: clamp(1.4rem, 3vw, 2rem); }
+
+/* WebP-Hülle um Bilder: erzeugt keinen eigenen Kasten, Layout bleibt wie mit <img> */
+picture { display: contents; }

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 function jpegSize(buf) {
   let i = 2;
@@ -41,8 +42,34 @@ export default function imgDims() {
   return {
     name: 'img-dims',
     hooks: {
-      'astro:build:done': ({ dir }) => {
+      'astro:build:done': async ({ dir }) => {
         const root = fileURLToPath(dir);
+
+        // 1) Zu jedem JPG/PNG in /images eine WebP-Fassung erzeugen (ca. 30 % kleiner).
+        //    Die Originale bleiben: ältere Browser (z. B. Safari 13) nehmen weiter das JPG.
+        const webp = new Set();
+        const imgRoot = path.join(root, 'images');
+        const files = [];
+        (function collect(d) {
+          for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+            const p = path.join(d, e.name);
+            if (e.isDirectory()) collect(p);
+            else if (/\.(jpe?g|png)$/i.test(e.name)) files.push(p);
+          }
+        })(imgRoot);
+        let saved = 0;
+        await Promise.all(files.map(async (f) => {
+          const out = f.replace(/\.(jpe?g|png)$/i, '.webp');
+          try {
+            await sharp(f).webp({ quality: 78 }).toFile(out);
+            const a = fs.statSync(f).size, b = fs.statSync(out).size;
+            if (b >= a) { fs.unlinkSync(out); return; }   // nur behalten, wenn wirklich kleiner
+            saved += a - b;
+            webp.add('/' + path.relative(root, f).split(path.sep).join('/'));
+          } catch { /* Bild überspringen */ }
+        }));
+        console.log(`[img-dims] ${webp.size} WebP-Bilder erzeugt, ${(saved / 1048576).toFixed(1)} MB gespart`);
+
         const cache = new Map();
         let n = 0;
         for (const file of walk(root)) {
@@ -56,6 +83,12 @@ export default function imgDims() {
             if (!s) return tag;
             n++;
             return tag.replace(/^<img/, `<img width="${s.w}" height="${s.h}"`);
+          }).replace(/<img\b[^>]*>/g, (tag) => {
+            // 2) WebP anbieten, JPG als Rückfall
+            const m = tag.match(/\ssrc="(\/images\/[^"]+\.(?:jpe?g|png))"/i);
+            if (!m || !webp.has(decodeURI(m[1]))) return tag;
+            const w = m[1].replace(/\.(jpe?g|png)$/i, '.webp');
+            return `<picture><source srcset="${w}" type="image/webp">${tag}</picture>`;
           });
           if (out !== html) fs.writeFileSync(file, out);
         }
