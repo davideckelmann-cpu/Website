@@ -94,7 +94,7 @@ export const en = {
     story2a: 'Space and light shaped my work in the performing arts, always accompanied by a fascination for the forms of nature. Form, colour, rhythm and the space between stay with me to this day.',
     story2b: 'Lilac & Bergamot brings together floral design and a perspective drawn from the arts. I find inspiration in Japanese floral art, among other things, in its focused attention to the clarity of the line and the curve of living material. Or in a generously tied bouquet that only begins to shine through its own transience.',
     story3a: 'I work in tune with the seasons – intuitively, pared back and with whatever is in season. Where possible, I source plants regionally. I choose materials and forms out of the moment, and their particularities, textures and colours define the expression of the composition.',
-    story3b: 'There are two of us behind Lilac & Bergamot: I take care of the floral design, Justyna – a designer with an eye for the whole – of concepts, social media and visual design. And sometimes Cashew, our poodle, is there too.',
+    story3b: 'There are two of us behind Lilac & Bergamot: I take care of the floral design and the concepts. Justyna is a designer with an eye for the whole and is responsible for graphic and visual design as well as social media. And sometimes Cashew, our poodle, is there too.',
     story3sig: 'Fleeting, alive, real.',
     haltungEyebrow: 'How I work',
     haltung: [
