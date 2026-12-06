@@ -32,7 +32,7 @@ const serien = (t.serien || [])
       <div class="gallery">
         {s.images.map((src, i) => (
           <figure class="tile" data-reveal style={`--reveal-delay:${(i % 3) * 90}ms`}>
-            <img src={src} alt={`${s.title}, ${t.bild} ${i + 1}`} loading="lazy" />
+            <img src={src} alt={`${s.title}, ${t.bild} ${i + 1}`} loading={k === 0 && i < 3 ? "eager" : "lazy"} fetchpriority={k === 0 && i === 0 ? "high" : undefined} />
           </figure>
         ))}
       </div>

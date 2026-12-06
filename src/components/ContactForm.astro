@@ -21,7 +21,7 @@ const seite = Astro.url.pathname;
   <input type="hidden" name="subject" value={abo ? f.subjectAbo : f.subject} />
   <input type="hidden" name="from_name" value="Lilac & Bergamot Website" />
   <input type="hidden" name="Seite" value={seite} />
-  <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" />
+  <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-label="Bitte frei lassen" />
 
   {!compact && (
     <div class="cf-row">

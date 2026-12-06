@@ -44,7 +44,7 @@ export const legalDe = {
       <h2>4. Kontaktformular &amp; Kontaktaufnahme</h2>
       <p>Wenn Sie uns über das Kontaktformular oder per E-Mail kontaktieren, werden Ihre Angaben (z. B. Name, E-Mail-Adresse, Nachricht) zum Zweck der Bearbeitung Ihrer Anfrage verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen/Vertrag) bzw. lit. f (berechtigtes Interesse an der Beantwortung). Die Daten werden gelöscht, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. [Falls ein externer Formular-Dienst genutzt wird, hier benennen — z. B. Formspree/Basin — inkl. Datenverarbeitung.]</p>
       <h2>5. Schriftarten</h2>
-      <p>Diese Website nutzt die Schriftarten Cormorant Garamond und EB Garamond. Diese werden <strong>lokal von unserem Server ausgeliefert</strong> (self-hosted). Es findet dabei <strong>keine Verbindung zu Servern von Google</strong> statt, und es werden hierfür keine personenbezogenen Daten (z. B. IP-Adressen) an Dritte übertragen.</p>
+      <p>Diese Website nutzt die Schriftarten Cormorant Garamond und Mulish. Diese werden <strong>lokal von unserem Server ausgeliefert</strong> (self-hosted). Es findet dabei <strong>keine Verbindung zu Servern von Google</strong> statt, und es werden hierfür keine personenbezogenen Daten (z. B. IP-Adressen) an Dritte übertragen.</p>
       <h2>6. Cookies &amp; Analyse</h2>
       <p>Diese Website setzt [keine / folgende] Cookies ein und nutzt [keine / folgende] Analyse-Tools. [Falls Analyse/Marketing-Tools eingesetzt werden, hier ergänzen inkl. Einwilligungslösung/Consent-Banner.]</p>
       <h2>7. Ihre Rechte</h2>
@@ -182,7 +182,7 @@ export const legalEn = {
       <h2>4. Contact form &amp; getting in touch</h2>
       <p>If you contact us via the contact form or by email, your details (e.g. name, email address, message) are processed for the purpose of handling your enquiry. The legal basis is Art. 6 (1) (b) GDPR (pre-contractual measures/contract) or (f) (legitimate interest in responding). The data is deleted once it is no longer required for the purpose and no statutory retention obligations apply. [If an external form service is used, name it here — e.g. Formspree/Basin — including data processing.]</p>
       <h2>5. Fonts</h2>
-      <p>This website uses the fonts Cormorant Garamond and EB Garamond. These are <strong>served locally from our own server</strong> (self-hosted). <strong>No connection to Google servers</strong> takes place, and no personal data (e.g. IP addresses) is transmitted to third parties for this purpose.</p>
+      <p>This website uses the fonts Cormorant Garamond and Mulish. These are <strong>served locally from our own server</strong> (self-hosted). <strong>No connection to Google servers</strong> takes place, and no personal data (e.g. IP addresses) is transmitted to third parties for this purpose.</p>
       <h2>6. Cookies &amp; analytics</h2>
       <p>This website uses [no / the following] cookies and [no / the following] analytics tools. [If analytics/marketing tools are used, add them here including a consent solution/banner.]</p>
       <h2>7. Your rights</h2>
