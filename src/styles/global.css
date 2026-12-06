@@ -204,3 +204,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* WebP-Hülle um Bilder: erzeugt keinen eigenen Kasten, Layout bleibt wie mit <img> */
 picture { display: contents; }
+
+/* Links im Fließtext (z. B. Studio 183): dezent unterstrichen */
+.serie-head p a, .presse-copy p a, .presse-credits a { border-bottom: 1px solid var(--linie-flieder); transition: color .2s ease, border-color .2s ease; }
+.serie-head p a:hover, .presse-copy p a:hover, .presse-credits a:hover { color: var(--pflaume); border-color: var(--pflaume); }

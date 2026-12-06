@@ -8,13 +8,13 @@ const base = '/images/presse/purplehaze-012-';
 const t = de ? {
   eyebrow: 'Editorial',
   h2: 'Editorial-Shooting, veröffentlicht',
-  text: 'Für die Strecke „Flowers as Humans“ im Teil „I can buy myself flowers“ haben wir gemeinsam mit Studio 183 Blumen wie Figuren behandelt: getragen, gehalten, zwischen den Zähnen. Konzept und florale Gestaltung kamen aus unserem Studio.',
+  text: 'Für die Strecke „Flowers as Humans“ im Teil „I can buy myself flowers“ haben wir gemeinsam mit <a href="https://studio183.co/" target="_blank" rel="noopener">Studio 183</a> Blumen wie Figuren behandelt: getragen, gehalten, zwischen den Zähnen. Konzept und florale Gestaltung kamen aus unserem Studio.',
   cover: 'Titelseite von Purple Haze 012: Model in gemustertem Kleid, ein Strauß hinter dem Rücken',
   open: 'Doppelseite groß ansehen',
   credits: [
     ['Konzept', 'Justyna Gmitrzuk, Lilac & Bergamot'],
     ['Florale Gestaltung', 'David Eckelmann, Lilac & Bergamot'],
-    ['Styling & Art Direction', 'Mali Pedeferri, Studio 183'],
+    ['Styling & Art Direction', 'Mali Pedeferri, <a href="https://studio183.co/" target="_blank" rel="noopener">Studio 183</a>'],
     ['Fotografie', 'Inna Malinovaya'],
     ['Models', 'Marwa, Eliana'],
     ['Model-Coach', '@coco.haydee'],
@@ -32,13 +32,13 @@ const t = de ? {
 } : {
   eyebrow: 'Editorial',
   h2: 'Editorial shoot, published',
-  text: 'For the story “Flowers as Humans” in the “I can buy myself flowers” section, we worked with Studio 183 to treat flowers like figures: worn, held, caught between the teeth. Concept and floral design came from our studio.',
+  text: 'For the story “Flowers as Humans” in the “I can buy myself flowers” section, we worked with <a href="https://studio183.co/" target="_blank" rel="noopener">Studio 183</a> to treat flowers like figures: worn, held, caught between the teeth. Concept and floral design came from our studio.',
   cover: 'Cover of Purple Haze 012: model in a patterned dress holding a bouquet behind her back',
   open: 'View spread in full size',
   credits: [
     ['Concept', 'Justyna Gmitrzuk, Lilac & Bergamot'],
     ['Floral design', 'David Eckelmann, Lilac & Bergamot'],
-    ['Styling & art direction', 'Mali Pedeferri, Studio 183'],
+    ['Styling & art direction', 'Mali Pedeferri, <a href="https://studio183.co/" target="_blank" rel="noopener">Studio 183</a>'],
     ['Photography', 'Inna Malinovaya'],
     ['Models', 'Marwa, Eliana'],
     ['Model coach', '@coco.haydee'],
@@ -63,9 +63,9 @@ const t = de ? {
     <div class="presse-copy" data-reveal style="--reveal-delay:120ms">
       <span class="eyebrow">{t.eyebrow}</span>
       <h2>{t.h2}</h2>
-      <p>{t.text}</p>
+      <p set:html={t.text} />
       <dl class="presse-credits">
-        {t.credits.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+        {t.credits.map(([k, v]) => (<><dt>{k}</dt><dd set:html={v} /></>))}
       </dl>
     </div>
   </div>

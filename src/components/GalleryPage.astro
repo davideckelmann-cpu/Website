@@ -27,7 +27,7 @@ const serien = (t.serien || [])
       <header class="serie-head" data-reveal>
         <span class="serie-nr">{String(k + 1).padStart(2, '0')}</span>
         <h2>{s.title}</h2>
-        <p>{s.line}</p>
+        <p set:html={s.line} />
       </header>
       <div class="gallery">
         {s.images.map((src, i) => (
