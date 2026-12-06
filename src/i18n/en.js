@@ -81,7 +81,7 @@ export const en = {
   ueberUns: {
     cashewAlt: 'Cashew, our poodle, lying in the studio in front of a shelf of vases',
     hauptbildAlt: 'Lilac and lemons in a dark bowl',
-    zweitbildAlt: 'Ranunculus and tulip set singly in a shallow dish',
+    zweitbildAlt: 'David Eckelmann placing orchids in an air-plant installation',
     leisteAlt: ['David Eckelmann arranging orchids at Studio 183', 'Open seed pod of the balloon plant', 'Arrangement on a plinth, shadows on concrete', 'Pink orchids in an air-plant installation at Studio 183'],
     metaTitle: 'About — Lilac & Bergamot, Floristry in Berlin',
     metaDescription: 'Behind Lilac & Bergamot: floral design with a perspective drawn from the arts. Seasonal, regionally sourced and personal — floristry in Berlin.',

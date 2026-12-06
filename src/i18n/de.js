@@ -81,7 +81,7 @@ export const de = {
   ueberUns: {
     cashewAlt: 'Cashew, unser Pudel, liegt im Studio vor einem Regal mit Vasen',
     hauptbildAlt: 'Flieder und Zitronen in einer dunklen Schale',
-    zweitbildAlt: 'Ranunkel und Tulpe, einzeln in eine flache Schale gesteckt',
+    zweitbildAlt: 'David Eckelmann steckt Orchideen in eine Installation aus Tillandsien',
     leisteAlt: ['David Eckelmann steckt Orchideen bei Studio 183', 'Aufgesprungene Samenkapsel der Seidenpflanze', 'Arrangement auf einem Sockel, Schatten auf Beton', 'Rosa Orchideen in einer Installation aus Tillandsien bei Studio 183'],
     metaTitle: 'Über uns — Lilac & Bergamot, Floristik in Berlin',
     metaDescription: 'Hinter Lilac & Bergamot: florale Gestaltung mit einem Blick aus der Kunst. Saisonal, regional bezogen und persönlich — Floristik in Berlin.',
