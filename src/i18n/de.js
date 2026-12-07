@@ -79,6 +79,8 @@ export const de = {
     ],
   },
   ueberUns: {
+    blickEyebrow: "Auf einen Blick",
+    blick: [["Studio", "Lilac & Bergamot, Studio für florale Gestaltung in Berlin-Weißensee. Gegründet von David Eckelmann, gemeinsam mit der Designerin Justyna Gmitrzuk."], ["Für wen", "Praxen, Kanzleien, Salons, Gastronomie, Galerien und Marken. Dazu Firmenevents, Hochzeiten, private Feiern und Trauerfeiern."], ["Leistungen", "Blumen-Abos für Geschäftsräume, Event- und Hochzeitsfloristik, Szenografie und Installationen, Editorials, handgebundene Sträuße, Trauerfloristik."], ["Preise", "Blumen-Abo ab 135 € im Monat, Sträuße ab 55 €, Brautstrauß ab 120 €. Events und Installationen nach Angebot."], ["Arbeiten u. a. für", "Studio 183, Funkhaus Berlin, European Film Market der Berlinale, Caudalie. Editorial im Magazin Purple Haze."], ["Liefergebiet", "Ganz Berlin, mit Aufbau und Abholung. Abholung auch im Studio, Berliner Allee 121, 13088 Berlin."], ["Sprachen", "Deutsch und Englisch."], ["Kontakt", "<a href=\"mailto:hello@lilac-bergamot.com\">hello@lilac-bergamot.com</a> · <a href=\"tel:+493062904677\">+49 30 62904677</a>"]],
     cashewAlt: 'Cashew, unser Pudel, liegt im Studio vor einem Regal mit Vasen',
     hauptbildAlt: 'Flieder und Zitronen in einer dunklen Schale',
     zweitbildAlt: 'David Eckelmann steckt Orchideen in eine Installation aus Tillandsien',

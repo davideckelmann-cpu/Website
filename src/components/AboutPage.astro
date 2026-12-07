@@ -85,6 +85,15 @@ const cashew = getSingleImage('ueber-uns-cashew');
     </div>
   </section>
 
+  {t.blick && (
+    <section class="container blick" data-reveal>
+      <span class="eyebrow">{t.blickEyebrow}</span>
+      <dl class="blick-liste">
+        {t.blick.map(([k, v]) => (<><dt>{k}</dt><dd set:html={v} /></>))}
+      </dl>
+    </section>
+  )}
+
   <ContactCTA />
 </Base>
 
@@ -107,6 +116,12 @@ const cashew = getSingleImage('ueber-uns-cashew');
   .haltung-liste .eyebrow { display: block; margin-bottom: var(--sp-lg); }
   .haltung-zeile { display: grid; grid-template-columns: 4rem 1fr 1.5fr; gap: 1.5rem; align-items: baseline; padding-block: 1.7rem; border-top: 1px solid var(--linie-flieder); }
   .haltung-zeile:last-child { border-bottom: 1px solid var(--linie-flieder); }
+  .blick { padding-block: var(--sp-xl) var(--sp-2xl); }
+  .blick-liste { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: 0.9rem 2rem; margin-top: var(--sp-md); padding-top: var(--sp-md); border-top: 1px solid var(--linie-flieder); max-width: 62rem; }
+  .blick-liste dt { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--malve); padding-top: 0.2rem; }
+  .blick-liste dd { margin: 0; color: var(--text-soft); line-height: 1.65; }
+  .blick-liste dd a { border-bottom: 1px solid var(--linie-flieder); }
+  @media (max-width: 640px) { .blick-liste { grid-template-columns: 1fr; gap: 0.2rem; } .blick-liste dd { margin-bottom: 0.9rem; } }
   .hz-nr { font-size: 0.72rem; letter-spacing: 0.2em; color: var(--malve); }
   .hz-titel { font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 2rem); color: var(--pflaume); }
   .hz-text { color: var(--text-soft); line-height: 1.7; }

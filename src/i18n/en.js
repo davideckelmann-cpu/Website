@@ -79,6 +79,8 @@ export const en = {
     ],
   },
   ueberUns: {
+    blickEyebrow: "At a glance",
+    blick: [["Studio", "Lilac & Bergamot, a floral design studio in Berlin-Weißensee. Founded by David Eckelmann, together with designer Justyna Gmitrzuk."], ["For whom", "Medical practices, law firms, salons, restaurants, galleries and brands. Also corporate events, weddings, private celebrations and funerals."], ["Services", "Flower subscriptions for business premises, event and wedding floristry, scenography and installations, editorials, hand-tied bouquets, funeral flowers."], ["Prices", "Flower subscription from €135 a month, bouquets from €55, bridal bouquet from €120. Events and installations by quote."], ["Work for, among others", "Studio 183, Funkhaus Berlin, the European Film Market of the Berlinale, Caudalie. Editorial in Purple Haze magazine."], ["Delivery", "Anywhere in Berlin, with set-up and collection. Pick-up also at the studio, Berliner Allee 121, 13088 Berlin."], ["Languages", "German and English."], ["Contact", "<a href=\"mailto:hello@lilac-bergamot.com\">hello@lilac-bergamot.com</a> · <a href=\"tel:+493062904677\">+49 30 62904677</a>"]],
     cashewAlt: 'Cashew, our poodle, lying in the studio in front of a shelf of vases',
     hauptbildAlt: 'Lilac and lemons in a dark bowl',
     zweitbildAlt: 'David Eckelmann placing orchids in an air-plant installation',
