@@ -24,7 +24,7 @@ const langLinks = Object.keys(languages).map((code) => ({
 ---
 <header class="nav">
   <div class="container nav-inner">
-    <a href={L('/')} class="logo"><img src="/logo/logo-schriftzug.svg" alt="Lilac & Bergamot" width="92" height="92" /></a>
+    <a href={L('/')} class="logo"><img src="/logo/logo-schriftzug.svg" alt="Lilac & Bergamot" width="92" height="92" fetchpriority="high" /></a>
     <nav class="nav-links" aria-label="Hauptnavigation">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
       <span class="nav-lang" aria-label="Sprache wählen">

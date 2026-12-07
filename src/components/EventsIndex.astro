@@ -39,7 +39,7 @@ const categories = t.categories.map((c) => ({ ...c, href: L(c.href) }));
     {categories.map((c, i) => (
       <div class="row" data-reveal style={`--reveal-delay:${(i%4)*70}ms`}>
         <a class="row-link" href={c.href}>
-          <div><h3>{c.h}</h3><p>{c.p}</p></div>
+          <div><h2>{c.h}</h2><p>{c.p}</p></div>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
         <a class="row-ask" href="#anfrage" data-pick-topic={c.h}>{form.anfragen}<span class="visually-hidden">: {c.h}</span></a>
@@ -66,7 +66,7 @@ const categories = t.categories.map((c) => ({ ...c, href: L(c.href) }));
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .row:first-child { border-top: 1px solid var(--linie-flieder); }
   .row-link:hover { padding-left: 1rem; }
-  .row h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; margin-bottom: 0.2rem; color: var(--pflaume); }
+  .row h2 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; margin-bottom: 0.2rem; color: var(--pflaume); }
   .row p { color: var(--text-soft); font-size: 0.95rem; }
   .arrow { color: var(--accent); font-size: 1.5rem; transition: transform 0.4s cubic-bezier(.22,1,.36,1); }
   .row-link:hover .arrow { transform: translateX(6px); }

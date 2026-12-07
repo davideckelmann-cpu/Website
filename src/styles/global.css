@@ -208,3 +208,7 @@ picture { display: contents; }
 /* Links im Fließtext (z. B. Studio 183): dezent unterstrichen */
 .serie-head p a, .presse-copy p a, .presse-credits a { border-bottom: 1px solid var(--linie-flieder); transition: color .2s ease, border-color .2s ease; }
 .serie-head p a:hover, .presse-copy p a:hover, .presse-credits a:hover { color: var(--pflaume); border-color: var(--pflaume); }
+
+/* Links mitten im Fließtext erkennbar machen (nicht nur über die Farbe) */
+main p a:not([class]), main li a:not([class]) { text-decoration: underline; text-decoration-color: var(--linie-flieder); text-underline-offset: 0.18em; }
+main p a:not([class]):hover, main li a:not([class]):hover { text-decoration-color: currentColor; }
