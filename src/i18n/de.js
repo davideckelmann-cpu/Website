@@ -183,8 +183,8 @@ export const de = {
     models: [
       { name: 'Basic', desc: 'Ein kleiner Strauß für Empfang, Tresen oder Schreibtisch. Strauß oder Vase', rhythm: '1× pro Woche', price: 'ab 155 € / Monat', img: '/images/produkte/abo-basic.jpg' },
       { name: 'Standard', desc: 'Ein ausgewogener Strauß, der den Raum trägt. Strauß oder Vase', rhythm: '1× pro Woche', price: 'ab 235 € / Monat', img: '/images/produkte/abo-standard.jpg' },
+      { name: 'Gallery', desc: 'Großzügig und raumgreifend, für Foyer oder Showroom. Strauß oder Vase', rhythm: '1× alle zwei Wochen', price: 'ab 350 € / Monat', img: '/images/produkte/abo-gallery.jpg' },
       { name: 'Flex', desc: 'Ein ausgewogener Strauß alle zwei Wochen, für Räume, in denen Blumen länger stehen dürfen. Strauß oder Vase', rhythm: '1× alle zwei Wochen', price: 'ab 135 € / Monat', img: '/images/produkte/abo-flex.jpg' },
-      { name: 'Gallery', desc: 'Großzügig und raumgreifend, für Foyer oder Showroom. Strauß oder Vase', rhythm: '1× alle zwei Wochen', price: 'ab 195 € / Monat', img: '/images/produkte/abo-gallery.jpg' },
     ],
     ctaModel: '{name} anfragen',
     ctaText: 'Wählen Sie ein Modell oder schreiben Sie uns einfach. Wir beraten Sie persönlich und finden den Rhythmus, der zu Ihren Räumen passt.',

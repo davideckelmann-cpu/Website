@@ -183,8 +183,8 @@ export const en = {
     models: [
       { name: 'Basic', desc: 'A small bouquet for reception, counter or desk. Bouquet or vase', rhythm: 'once a week', price: 'from €155 / month', img: '/images/produkte/abo-basic.jpg' },
       { name: 'Standard', desc: 'A balanced bouquet that holds the room. Bouquet or vase', rhythm: 'once a week', price: 'from €235 / month', img: '/images/produkte/abo-standard.jpg' },
+      { name: 'Gallery', desc: 'Generous and expansive, for a foyer or showroom. Bouquet or vase', rhythm: 'once every two weeks', price: 'from €350 / month', img: '/images/produkte/abo-gallery.jpg' },
       { name: 'Flex', desc: 'A balanced bouquet every two weeks, for rooms where flowers may stay a little longer. Bouquet or vase', rhythm: 'once every two weeks', price: 'from €135 / month', img: '/images/produkte/abo-flex.jpg' },
-      { name: 'Gallery', desc: 'Generous and expansive, for a foyer or showroom. Bouquet or vase', rhythm: 'once every two weeks', price: 'from €195 / month', img: '/images/produkte/abo-gallery.jpg' },
     ],
     ctaModel: 'Enquire about {name}',
     ctaText: 'Choose a model or simply write to us. We advise you personally and find the rhythm that suits your space.',
