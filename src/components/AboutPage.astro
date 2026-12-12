@@ -19,19 +19,19 @@ const cashew = getSingleImage('ueber-uns-cashew');
     <h1 data-reveal style="--reveal-delay:80ms">{t.h1}</h1>
   </section>
 
-  <!-- 1) Namensgeschichte: Bild links, Text rechts -->
-  <section class="container story">
-    {hauptbild && (
-      <div class="story-media" data-reveal>
-        <img src={hauptbild} alt={t.hauptbildAlt || "Lilac & Bergamot"} loading="lazy" onerror="this.closest('.story-media').style.display='none'" />
-      </div>
-    )}
-    <div class="story-copy" data-reveal style="--reveal-delay:120ms">
+  <!-- 1) Namensgeschichte: Text links, Bild rechts -->
+  <section class={`container ${hauptbild ? 'story reverse' : 'story-text'}`}>
+    <div class="story-copy" data-reveal>
       <p class="zitat">{t.zitat}</p>
       <p>{t.story1a}</p>
       <p>{t.story1b}</p>
       <p class="signature">{t.story1sig}</p>
     </div>
+    {hauptbild && (
+      <div class="story-media" data-reveal style="--reveal-delay:120ms">
+        <img src={hauptbild} alt={t.hauptbildAlt || "Lilac & Bergamot"} loading="lazy" onerror="this.closest('.story-media').style.display='none'" />
+      </div>
+    )}
   </section>
 
   <!-- 2) Arbeit & Haltung: Bild links, Text rechts -->
