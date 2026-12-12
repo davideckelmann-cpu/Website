@@ -6,6 +6,8 @@ import { getLangFromUrl, useTranslations, localizePath } from '../i18n/index.js'
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang).trauer;
+const faqPhone = useTranslations(lang).faqPhone;
+const faqAll = [...(t.faq || []), ...(faqPhone ? [faqPhone] : [])];
 const L = (p) => localizePath(p, lang);
 const bild = getPageImages('trauerfloristik');
 ---
@@ -52,7 +54,7 @@ const bild = getPageImages('trauerfloristik');
   <section class="container faq">
     <h2 data-reveal>{t.faqH2}</h2>
     <div class="faq-list">
-      {t.faq.map((f, i) => (
+      {faqAll.map((f, i) => (
         <details class="faq-item" data-reveal style={`--reveal-delay:${i * 80}ms`}>
           <summary>{f.q}</summary>
           <p>{f.a}</p>

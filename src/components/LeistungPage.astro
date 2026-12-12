@@ -71,10 +71,12 @@ const breadcrumbJson = {
 };
 
 // STRUCTURED DATA: FAQ (nur wenn FAQs vorhanden sind)
-const faqJson = faq.length > 0 ? {
+// Telefon-Frage steht immer als letzte Frage im FAQ
+const faqAll = ui.faqPhone ? [...faq, ui.faqPhone] : faq;
+const faqJson = faqAll.length > 0 ? {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": faq.map((f) => ({
+  "mainEntity": faqAll.map((f) => ({
     "@type": "Question",
     "name": f.q,
     "acceptedAnswer": { "@type": "Answer", "text": f.a },
@@ -140,11 +142,11 @@ const faqJson = faq.length > 0 ? {
     </section>
   ))}
 
-  {faq.length > 0 && (
+  {faqAll.length > 0 && (
     <section class="container lp-faq">
       <h2 data-reveal>{ui.leistung.faq}</h2>
       <div class="faq-list">
-        {faq.map((f, i) => (
+        {faqAll.map((f, i) => (
           <details data-reveal style={`--reveal-delay:${i * 70}ms`}>
             <summary>{f.q}</summary>
             <p>{f.a}</p>

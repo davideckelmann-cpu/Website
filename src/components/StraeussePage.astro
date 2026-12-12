@@ -5,6 +5,8 @@ import { getPageImages } from '../utils/pageImages.js';
 import { getLangFromUrl, useTranslations, localizePath } from '../i18n/index.js';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang).straeusse;
+const faqPhone = useTranslations(lang).faqPhone;
+const faqAll = [...(t.faq || []), ...(faqPhone ? [faqPhone] : [])];
 const L = (p) => localizePath(p, lang);
 // Bilderreihe aus public/images/straeusse-1.jpg, -2, -3 … (automatisch erkannt)
 const bilder = getPageImages('straeusse').images;
@@ -60,11 +62,11 @@ const alts = t.bilderAlt || [];
     <p class="note" data-reveal>{t.note}</p>
   </section>
 
-  {t.faq && t.faq.length > 0 && (
+  {faqAll.length > 0 && (
     <section class="container lp-faq">
       <h2 data-reveal>{t.faqH2}</h2>
       <div class="faq-list">
-        {t.faq.map((f, i) => (
+        {faqAll.map((f, i) => (
           <details data-reveal style={`--reveal-delay:${i * 70}ms`}>
             <summary>{f.q}</summary>
             <p>{f.a}</p>
@@ -75,11 +77,11 @@ const alts = t.bilderAlt || [];
   )}
 
   <ContactCTA />
-  {t.faq && t.faq.length > 0 && (
+  {faqAll.length > 0 && (
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "mainEntity": t.faq.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+      "mainEntity": faqAll.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
     })} />
   )}
 </Base>

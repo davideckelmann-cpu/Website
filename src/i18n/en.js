@@ -239,6 +239,7 @@ export const en = {
     h2: 'Tell us about your idea.',
     text: 'Planning an event, looking for flowers for your space or have an idea for a collaboration? Send us the occasion, date and venue.',
   },
+  faqPhone: {"q": "Can we talk on the phone?", "a": "Yes, gladly. You can reach us directly on +49 30 62904677. If it is not a good moment, we will call you back."},
   leistung: {
     services: 'Our Services',
     faq: 'Frequently Asked Questions',

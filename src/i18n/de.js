@@ -239,6 +239,7 @@ export const de = {
     h2: 'Erzählen Sie uns von Ihrer Idee.',
     text: 'Sie planen ein Event, suchen Blumen für Ihre Räume oder haben eine Idee für eine Zusammenarbeit? Schreiben Sie uns Anlass, Datum und Ort.',
   },
+  faqPhone: {"q": "Können wir auch telefonieren?", "a": "Ja, sehr gern. Unter 030 62904677 sind wir direkt erreichbar. Wenn es gerade nicht passt, rufen wir zurück."},
   leistung: {
     services: 'Unsere Leistungen',
     faq: 'Häufige Fragen',
