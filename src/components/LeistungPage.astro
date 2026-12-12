@@ -26,7 +26,7 @@ if (dataKey) {
 
 const {
   title, description, path, cluster, clusterHref, clusterLabel,
-  eyebrow, h1, intro, lead, sections = [], services = [], faq = [], image, images = [], icon,
+  eyebrow, h1, intro, lead, sections = [], services = [], faq = [], image, images = [], icon, bilderAlt = [],
 } = props;
 // AUTOMATISCHE BILD-ERKENNUNG
 const auto = getPageImages(baseFromPath(path));
@@ -55,6 +55,7 @@ const altVariants = [
 ];
 function altFor(img, i) {
   if (typeof img !== 'string' && img.alt) return img.alt;
+  if (bilderAlt[i]) return bilderAlt[i];
   return altVariants[i % altVariants.length];
 }
 

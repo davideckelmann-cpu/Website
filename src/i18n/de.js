@@ -154,7 +154,7 @@ export const de = {
     lead: 'Eine Auswahl unserer Arbeiten, von handgebundenen Sträußen über Event-Floristik bis zu Installationen. Sie zeigen Stil, Größe und Atmosphäre.',
     serien: [
       { id: 'beton', title: 'Licht und Beton', line: 'Morgenlicht an einer Betonwand: harte Schatten, weiße Sockel, Blüten auf dem Boden.' },
-      { id: 'raeume', title: 'In Räumen', line: 'Blumen dort, wo sie stehen: im Salon, am Empfang, in der Halle.' },
+      { id: 'raeume', title: 'In Räumen', line: 'Blumen dort, wo sie stehen: im Salon, am Empfang, in der Halle des Funkhaus Berlin.' },
       { id: 'studio183', title: 'Studio 183', line: 'Eine Installation aus Tillandsien und Orchideen bei <a href="https://studio183.co/" target="_blank" rel="noopener">Studio 183</a>, vom Aufbau bis zum fertigen Raum.' },
       { id: 'sockel', title: 'Auf dem Sockel', line: 'Arrangements, die von allen Seiten gesehen werden wollen. Höhe, Überhang, Asymmetrie.' },
       { id: 'tisch', title: 'Am rosa Tisch', line: 'Einzelne Stiele und kleine Arrangements vor ruhigem Grund. Studien zu Linie, Gewicht und Leere.' },
