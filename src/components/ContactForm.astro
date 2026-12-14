@@ -17,7 +17,7 @@ const sizes = (ui.straeusse && ui.straeusse.sizes) || [];
 const seite = Astro.url.pathname;
 ---
 <form class={`cf-form ${onDark ? "on-dark" : ""}`} data-cf-form action={`https://form.taxi/s/${FORMTAXI_CODE}`} method="post" data-msg-sending={f.sending} data-msg-ok={f.ok} data-msg-err={f.err}>
-  <input type="hidden" name="Betreff" value={abo ? f.subjectAbo : f.subject} />
+  <input type="hidden" name="_subject" value={abo ? f.subjectAbo : f.subject} />
   <input type="hidden" name="Seite" value={seite} />
   <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-label="Bitte frei lassen" />
 
@@ -210,6 +210,14 @@ const seite = Astro.url.pathname;
       btn.textContent = form.dataset.msgSending || '…';
 
       try {
+        // Betreff der Benachrichtigung: Grundtext · Anliegen/Modell · Name
+        const subj = form.querySelector('input[name="_subject"]');
+        if (subj) {
+          const val = (n) => (form.elements[n] && form.elements[n].value || '').trim();
+          const name = val('Name') || [val('Vorname'), val('Nachname')].filter(Boolean).join(' ');
+          const thema = val('Abo-Modell') || val('Anliegen');
+          subj.value = [subj.defaultValue, thema, name].filter(Boolean).join(' · ');
+        }
         const data = new FormData(form);
         data.delete('botcheck');
         const res = await fetch(endpoint, {
