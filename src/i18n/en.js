@@ -199,7 +199,7 @@ export const en = {
     faq: [
       { q: 'How does the flower subscription work?', a: 'You choose a model and a rhythm, weekly or every two weeks. Before we start, we talk about space, light and interior. Then, for each delivery, we make the flowers from what is in season, bring them to your rooms in Berlin and set them up.' },
       { q: 'What does a flower subscription in Berlin cost?', a: 'Flex starts at €135 per month, Basic at €155, Standard at €235 and Gallery at €350. The exact price depends on size and rhythm. We give it to you in a quote after a short conversation.' },
-      { q: 'How long does the subscription run?', a: 'The minimum term is three months unless agreed otherwise. After that you can cancel with four weeks notice to the end of a month, by email.' },
+      { q: 'How long does the subscription run?', a: 'The minimum term is one month unless agreed otherwise. After that you can cancel with four weeks notice to the end of a month, by email.' },
       { q: 'Can I pause the subscription, for example during holidays?', a: 'Yes. Let us know at least two weeks in advance and we will pause deliveries for that time.' },
       { q: 'Where do you deliver?', a: 'Across Berlin, straight to your business premises. We set up the flowers for you.' },
       { q: 'Do you bring a vase?', a: 'Every model is available as a bouquet or in a vase. On request we bring a vessel that suits your space.' },

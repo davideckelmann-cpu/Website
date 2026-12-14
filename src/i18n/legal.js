@@ -121,7 +121,7 @@ export const legalDe = {
       <p>(3) Für Schäden an Flächen, Möbeln oder Einrichtungen, die durch Wasser, Früchte, Pflanzensäfte oder Pollen entstehen, haften wir nur bei grober Fahrlässigkeit, soweit Absatz 1 nicht etwas anderes bestimmt.</p>
       <p>(4) Für Schäden durch offene Flammen, die nicht von uns gesetzt wurden, haften wir nicht.</p>
       <h2>§ 13 Abonnements: Laufzeit, Pausen und Kündigung</h2>
-      <p>(1) Die Mindestlaufzeit eines Abonnements beträgt drei Monate, sofern nichts anderes vereinbart ist.</p>
+      <p>(1) Die Mindestlaufzeit eines Abonnements beträgt einen Monat, sofern nichts anderes vereinbart ist.</p>
       <p>(2) Pausen sind mindestens zwei Wochen vorher anzukündigen.</p>
       <p>(3) Die ordentliche Kündigung erfolgt in Textform mit einer Frist von vier Wochen zum Monatsende. Das Recht zur fristlosen Kündigung aus wichtigem Grund bleibt unberührt.</p>
       <h2>§ 14 Fotos und Referenzen</h2>
@@ -259,7 +259,7 @@ export const legalEn = {
       <p>(3) For damage to surfaces, furniture or fittings caused by water, fruit, plant sap or pollen, we are liable only for gross negligence, unless paragraph 1 provides otherwise.</p>
       <p>(4) We are not liable for damage caused by open flames not lit by us.</p>
       <h2>§ 13 Subscriptions: term, pauses and termination</h2>
-      <p>(1) The minimum term of a subscription is three months, unless agreed otherwise.</p>
+      <p>(1) The minimum term of a subscription is one month, unless agreed otherwise.</p>
       <p>(2) Pauses must be announced at least two weeks in advance.</p>
       <p>(3) Ordinary termination must be made in text form with four weeks' notice to the end of the month. The right to terminate without notice for good cause remains unaffected.</p>
       <h2>§ 14 Photos and references</h2>

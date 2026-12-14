@@ -199,7 +199,7 @@ export const de = {
     faq: [
       { q: 'Wie funktioniert das Blumen-Abo?', a: 'Sie wählen ein Modell und den Rhythmus, wöchentlich oder alle zwei Wochen. Vor dem Start sprechen wir über Raum, Licht und Einrichtung. Danach binden wir zu jedem Termin aus dem, was gerade Saison hat, liefern in Ihre Räume in Berlin und stellen die Blumen auf.' },
       { q: 'Was kostet ein Blumen-Abo in Berlin?', a: 'Flex beginnt bei 135 € im Monat, Basic bei 155 €, Standard bei 235 € und Gallery bei 350 €. Der genaue Preis hängt von Größe und Rhythmus ab. Wir nennen ihn nach einem kurzen Gespräch in einem Angebot.' },
-      { q: 'Wie lange läuft das Abo?', a: 'Die Mindestlaufzeit beträgt drei Monate, sofern wir nichts anderes vereinbaren. Danach können Sie mit einer Frist von vier Wochen zum Monatsende kündigen, per E-Mail genügt.' },
+      { q: 'Wie lange läuft das Abo?', a: 'Die Mindestlaufzeit beträgt einen Monat, sofern wir nichts anderes vereinbaren. Danach können Sie mit einer Frist von vier Wochen zum Monatsende kündigen, per E-Mail genügt.' },
       { q: 'Kann ich das Abo pausieren, zum Beispiel in den Ferien?', a: 'Ja. Geben Sie uns mindestens zwei Wochen vorher Bescheid, dann setzen wir die Lieferungen für diese Zeit aus.' },
       { q: 'Wohin liefern Sie?', a: 'In ganz Berlin, direkt in Ihre Geschäftsräume. Wir stellen die Blumen für Sie auf.' },
       { q: 'Bringen Sie auch eine Vase mit?', a: 'Jedes Modell gibt es als Strauß oder in der Vase. Auf Wunsch bringen wir ein Gefäß mit, das zu Ihrem Raum passt.' },
