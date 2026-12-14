@@ -1,11 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactCTA from './ContactCTA.astro';
-import { getLangFromUrl, useTranslations } from '../i18n/index.js';
+import { getLangFromUrl, useTranslations, localizePath } from '../i18n/index.js';
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang).abo;
+const tAll = useTranslations(lang);
+const t = tAll.abo;
+const L = (p) => localizePath(p, lang);
+const faqAll = tAll.faqPhone ? [...t.faq, tAll.faqPhone] : t.faq;
+const siteUrl = Astro.site ? Astro.site.href.replace(/\/+$/, '') : '';
+const faqJson = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqAll.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+};
+const serviceJson = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": t.h1,
+  "serviceType": lang === 'en' ? 'Flower subscription' : 'Blumen-Abo',
+  "areaServed": { "@type": "City", "name": "Berlin" },
+  "provider": { "@type": "Florist", "name": "Lilac & Bergamot", "url": siteUrl + "/" },
+  "offers": t.models.map((m) => ({
+    "@type": "Offer",
+    "name": m.name,
+    "priceCurrency": "EUR",
+    "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": Number(m.price.replace(/[^0-9]/g, '')), "priceCurrency": "EUR", "unitText": lang === 'en' ? 'per month' : 'pro Monat' },
+  })),
+};
 ---
 <Base title={t.metaTitle} description={t.metaDescription} path="/abo/">
+  <script type="application/ld+json" set:html={JSON.stringify(serviceJson)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqJson)} />
   <section class="ed-head">
     <span class="eyebrow" data-reveal>{t.eyebrow}</span>
     <h1 data-reveal style="--reveal-delay:80ms">{t.h1}</h1>
@@ -46,6 +71,31 @@ const t = useTranslations(lang).abo;
     <p class="note" data-reveal>{t.note}</p>
   </section>
 
+  <section class="container raeume">
+    <h2 data-reveal>{t.raeumeH2}</h2>
+    <p class="raeume-text" data-reveal>{t.raeumeText}</p>
+    <ul class="raeume-list">
+      {t.raeume.map((r, i) => (
+        <li data-reveal style={`--reveal-delay:${(i % 5) * 70}ms`}>
+          <a href={L(r.href)}>{r.name}</a>
+          <span>{r.text}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container abo-faq">
+    <h2 data-reveal>{t.faqH2}</h2>
+    <div class="faq-list">
+      {faqAll.map((f) => (
+        <details data-reveal>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
   <ContactCTA abo={true} models={t.models} text={t.ctaText} />
 </Base>
 
@@ -68,6 +118,23 @@ const t = useTranslations(lang).abo;
   .model-cta:hover, .model-cta:focus-visible { color: var(--malve); border-color: var(--pflaume); }
   .rhythm { display: inline-block; margin-top: 0.6rem; font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
   .note { margin-top: var(--sp-lg); color: var(--text-soft); max-width: 70ch; }
+  .raeume { padding-bottom: var(--sp-2xl); }
+  .raeume > h2, .abo-faq > h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom: var(--sp-md); }
+  .raeume-text { color: var(--text-soft); max-width: 70ch; margin-bottom: var(--sp-md); }
+  .raeume-list { list-style: none; border-top: 1px solid var(--linie-flieder); }
+  .raeume-list li { display: grid; grid-template-columns: 220px 1fr; gap: var(--sp-md); align-items: baseline; padding-block: 1.1rem; border-bottom: 1px solid var(--linie-flieder); }
+  .raeume-list a { font-family: var(--serif); font-size: 1.35rem; color: var(--pflaume); border-bottom: 1px solid var(--malve); justify-self: start; }
+  .raeume-list a:hover, .raeume-list a:focus-visible { color: var(--malve); }
+  .raeume-list span { color: var(--text-soft); }
+  .abo-faq { padding-bottom: var(--sp-2xl); }
+  .abo-faq .faq-list { display: grid; max-width: 76ch; border-top: 1px solid var(--linie-flieder); }
+  .abo-faq details { border-bottom: 1px solid var(--linie-flieder); }
+  .abo-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; font-family: var(--serif); font-size: 1.2rem; color: var(--pflaume); }
+  .abo-faq summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; transition: transform 0.3s ease; }
+  .abo-faq details[open] summary::after { transform: rotate(45deg); }
+  .abo-faq summary::-webkit-details-marker { display: none; }
+  .abo-faq details p { padding: 0 0 1.3rem; color: var(--text-soft); }
+  @media (max-width: 640px) { .raeume-list li { grid-template-columns: 1fr; gap: 0.3rem; } }
   @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: var(--sp-lg); } }
   @media (max-width: 640px) {
     .model-row { grid-template-columns: 1fr; gap: 0.9rem; }
