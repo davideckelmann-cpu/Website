@@ -36,22 +36,22 @@ export const legalDe = {
     notice: '',
     body: `
       <h2>1. Verantwortliche Stelle</h2>
-      <p>Verantwortlich für die Datenverarbeitung auf dieser Website:<br>[David Eckelmann / Inhaber]<br>Lilac &amp; Bergamot, Berliner Allee 121, 13088 Berlin<br>E-Mail: hello@lilac-bergamot.com · Telefon: +49 (0) 30 629 046 77</p>
+      <p>Verantwortlich für die Datenverarbeitung auf dieser Website:<br>David Eckelmann (Inhaber)<br>Lilac &amp; Bergamot, Berliner Allee 121, 13088 Berlin<br>E-Mail: hello@lilac-bergamot.com · Telefon: +49 (0) 30 629 046 77</p>
       <h2>2. Allgemeines zur Datenverarbeitung</h2>
       <p>Wir verarbeiten personenbezogene Daten nur, soweit dies zur Bereitstellung einer funktionsfähigen Website sowie unserer Inhalte und Leistungen erforderlich ist. Rechtsgrundlage ist in der Regel Art. 6 DSGVO.</p>
       <h2>3. Hosting &amp; Auslieferung (Bunny.net)</h2>
-      <p>Diese Website wird als statische Seite über das Content Delivery Network von [Bunny.net — BunnyWay d.o.o., Slowenien] ausgeliefert. Beim Aufruf der Website werden technisch notwendige Daten (z. B. IP-Adresse, Datum/Uhrzeit des Zugriffs, abgerufene Datei, Browsertyp) in Server-Logfiles verarbeitet, um die Auslieferung und Sicherheit der Website zu gewährleisten. Rechtsgrundlage ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Sofern ein Auftragsverarbeitungsvertrag mit dem Anbieter besteht, ist dieser Teil der Verarbeitung. [Bitte AV-Vertrag prüfen/verlinken.]</p>
+      <p>Diese Website wird als statische Seite über das Content Delivery Network von Bunny.net (BunnyWay d.o.o., Slowenien) ausgeliefert. Beim Aufruf der Website werden technisch notwendige Daten (z. B. IP-Adresse, Datum/Uhrzeit des Zugriffs, abgerufene Datei, Browsertyp) in Server-Logfiles verarbeitet, um die Auslieferung und Sicherheit der Website zu gewährleisten. Rechtsgrundlage ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Mit BunnyWay d.o.o. besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. BunnyWay hat seinen Sitz in der EU.</p>
       <h2>4. Kontaktformular &amp; Kontaktaufnahme</h2>
-      <p>Wenn Sie uns über das Kontaktformular oder per E-Mail kontaktieren, werden Ihre Angaben (z. B. Name, E-Mail-Adresse, Nachricht) zum Zweck der Bearbeitung Ihrer Anfrage verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen/Vertrag) bzw. lit. f (berechtigtes Interesse an der Beantwortung). Die Daten werden gelöscht, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. [Falls ein externer Formular-Dienst genutzt wird, hier benennen — z. B. Formspree/Basin — inkl. Datenverarbeitung.]</p>
+      <p>Wenn Sie uns über das Kontaktformular oder per E-Mail kontaktieren, werden Ihre Angaben (z. B. Name, E-Mail-Adresse, Nachricht) zum Zweck der Bearbeitung Ihrer Anfrage verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen/Vertrag) bzw. lit. f (berechtigtes Interesse an der Beantwortung). Die Daten werden gelöscht, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Für das Kontaktformular nutzen wir den Dienst Form.taxi, betrieben von wrkt*biz mit Sitz in der EU. Ihre Eingaben werden beim Absenden an Form.taxi übertragen, dort gespeichert und per E-Mail an uns weitergeleitet. Form.taxi verarbeitet und speichert die Daten ausschließlich innerhalb der Europäischen Union und gibt sie nicht an Dritte weiter. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Wenn Sie uns direkt per E-Mail oder Telefon kontaktieren, ist Form.taxi nicht beteiligt.</p>
       <h2>5. Schriftarten</h2>
       <p>Diese Website nutzt die Schriftarten Cormorant Garamond und Mulish. Diese werden <strong>lokal von unserem Server ausgeliefert</strong> (self-hosted). Es findet dabei <strong>keine Verbindung zu Servern von Google</strong> statt, und es werden hierfür keine personenbezogenen Daten (z. B. IP-Adressen) an Dritte übertragen.</p>
       <h2>6. Cookies &amp; Analyse</h2>
-      <p>Diese Website setzt [keine / folgende] Cookies ein und nutzt [keine / folgende] Analyse-Tools. [Falls Analyse/Marketing-Tools eingesetzt werden, hier ergänzen inkl. Einwilligungslösung/Consent-Banner.]</p>
+      <p>Diese Website setzt keine Cookies ein und nutzt keine Analyse- oder Marketing-Tools. Es findet kein Tracking statt, deshalb ist auch kein Cookie-Banner nötig.</p>
       <h2>7. Ihre Rechte</h2>
       <p>Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). Zudem können Sie sich bei einer Aufsichtsbehörde beschweren. Zuständig ist u. a. die Berliner Beauftragte für Datenschutz und Informationsfreiheit.</p>
       <h2>8. Widerruf Ihrer Einwilligung</h2>
       <p>Sofern die Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.</p>
-      <p class="hint">Stand: [Datum eintragen]. Diese Erklärung ist bei Änderungen der eingesetzten Dienste anzupassen.</p>
+      <p class="hint">Stand: 14. Dezember 2026. Diese Erklärung ist bei Änderungen der eingesetzten Dienste anzupassen.</p>
     `,
   },
   agb: {
@@ -171,25 +171,25 @@ export const legalEn = {
     metaDescription: 'Privacy policy of Lilac & Bergamot, floristry in Berlin. Information on the processing of personal data under the GDPR.',
     eyebrow: 'Legal',
     h1: 'Privacy Policy',
-    notice: EN_DISCLAIMER + ' This policy is a structured draft and must be adapted to the services actually used and legally reviewed. The [ ] placeholders need to be completed.',
+    notice: EN_DISCLAIMER,
     body: `
       <h2>1. Controller</h2>
-      <p>Responsible for data processing on this website:<br>[First and last name / owner]<br>Lilac &amp; Bergamot, Berliner Allee 121, 13088 Berlin<br>Email: hello@lilac-bergamot.com · Phone: +49 (0) 30 629 046 77</p>
+      <p>Responsible for data processing on this website:<br>David Eckelmann (owner)<br>Lilac &amp; Bergamot, Berliner Allee 121, 13088 Berlin<br>Email: hello@lilac-bergamot.com · Phone: +49 (0) 30 629 046 77</p>
       <h2>2. General information on data processing</h2>
       <p>We process personal data only insofar as this is necessary to provide a functional website and our content and services. The legal basis is generally Art. 6 GDPR.</p>
       <h2>3. Hosting &amp; delivery (Bunny.net)</h2>
-      <p>This website is delivered as a static site via the content delivery network of [Bunny.net — BunnyWay d.o.o., Slovenia]. When the website is accessed, technically necessary data (e.g. IP address, date/time of access, file retrieved, browser type) is processed in server log files to ensure the delivery and security of the website. The legal basis is our legitimate interest (Art. 6 (1) (f) GDPR). Where a data processing agreement exists with the provider, it forms part of the processing. [Please review/link the data processing agreement.]</p>
+      <p>This website is delivered as a static site via the content delivery network of Bunny.net (BunnyWay d.o.o., Slovenia). When the website is accessed, technically necessary data (e.g. IP address, date/time of access, file retrieved, browser type) is processed in server log files to ensure the delivery and security of the website. The legal basis is our legitimate interest (Art. 6 (1) (f) GDPR). A data processing agreement under Art. 28 GDPR is in place with BunnyWay d.o.o. BunnyWay is based in the EU.</p>
       <h2>4. Contact form &amp; getting in touch</h2>
-      <p>If you contact us via the contact form or by email, your details (e.g. name, email address, message) are processed for the purpose of handling your enquiry. The legal basis is Art. 6 (1) (b) GDPR (pre-contractual measures/contract) or (f) (legitimate interest in responding). The data is deleted once it is no longer required for the purpose and no statutory retention obligations apply. [If an external form service is used, name it here — e.g. Formspree/Basin — including data processing.]</p>
+      <p>If you contact us via the contact form or by email, your details (e.g. name, email address, message) are processed for the purpose of handling your enquiry. The legal basis is Art. 6 (1) (b) GDPR (pre-contractual measures/contract) or (f) (legitimate interest in responding). The data is deleted once it is no longer required for the purpose and no statutory retention obligations apply. For the contact form we use the service Form.taxi, operated by wrkt*biz, based in the EU. When you submit the form, your entries are transmitted to Form.taxi, stored there and forwarded to us by email. Form.taxi processes and stores the data exclusively within the European Union and does not pass it on to third parties. A data processing agreement under Art. 28 GDPR is in place with the provider. If you contact us directly by email or phone, Form.taxi is not involved.</p>
       <h2>5. Fonts</h2>
       <p>This website uses the fonts Cormorant Garamond and Mulish. These are <strong>served locally from our own server</strong> (self-hosted). <strong>No connection to Google servers</strong> takes place, and no personal data (e.g. IP addresses) is transmitted to third parties for this purpose.</p>
       <h2>6. Cookies &amp; analytics</h2>
-      <p>This website uses [no / the following] cookies and [no / the following] analytics tools. [If analytics/marketing tools are used, add them here including a consent solution/banner.]</p>
+      <p>This website does not use cookies and does not use any analytics or marketing tools. There is no tracking, so no cookie banner is needed.</p>
       <h2>7. Your rights</h2>
       <p>You have the right to information (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21 GDPR). You may also lodge a complaint with a supervisory authority — including, among others, the Berlin Commissioner for Data Protection and Freedom of Information.</p>
       <h2>8. Withdrawal of your consent</h2>
       <p>Where processing is based on your consent, you may withdraw it at any time with effect for the future. The lawfulness of processing carried out until withdrawal remains unaffected.</p>
-      <p class="hint">As of: [enter date]. This policy must be adapted if the services used change.</p>
+      <p class="hint">As of: 14 December 2026. This policy must be adapted if the services used change.</p>
     `,
   },
   agb: {

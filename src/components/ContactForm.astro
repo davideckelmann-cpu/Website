@@ -1,10 +1,10 @@
 ---
-// Wiederverwendbares Kontaktformular (Web3Forms).
+// Wiederverwendbares Kontaktformular (Form.taxi, EU).
 import { getLangFromUrl, useTranslations, localizePath } from '../i18n/index.js';
 // abo: zusätzliche Felder für die Abo-Seite (Modell, Lieferort, Beginn)
 // topics: Auswahl „Worum geht es?“, topic: vorausgewähltes Thema
 const { compact = false, onDark = false, abo = false, models = [], topics = [], topic = null } = Astro.props;
-const ACCESS_KEY = "799b7099-e75e-4b32-b151-9f7a2c7e13e2"; // Web3Forms Key (aktiv)
+const FORMTAXI_CODE = "wmz6x8ma"; // Teil nach form.taxi/s/ aus dem Form.taxi-Panel
 const lang = getLangFromUrl(Astro.url);
 const f = useTranslations(lang).form;
 const L = (p) => localizePath(p, lang);
@@ -16,10 +16,8 @@ const activeType = (topicList.find((t) => t.h === topic) || {}).type || '';
 const sizes = (ui.straeusse && ui.straeusse.sizes) || [];
 const seite = Astro.url.pathname;
 ---
-<form class={`cf-form ${onDark ? "on-dark" : ""}`} data-web3form data-msg-sending={f.sending} data-msg-ok={f.ok} data-msg-err={f.err}>
-  <input type="hidden" name="access_key" value={ACCESS_KEY} />
-  <input type="hidden" name="subject" value={abo ? f.subjectAbo : f.subject} />
-  <input type="hidden" name="from_name" value="Lilac & Bergamot Website" />
+<form class={`cf-form ${onDark ? "on-dark" : ""}`} data-cf-form action={`https://form.taxi/s/${FORMTAXI_CODE}`} method="post" data-msg-sending={f.sending} data-msg-ok={f.ok} data-msg-err={f.err}>
+  <input type="hidden" name="Betreff" value={abo ? f.subjectAbo : f.subject} />
   <input type="hidden" name="Seite" value={seite} />
   <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-label="Bitte frei lassen" />
 
@@ -190,7 +188,7 @@ const seite = Astro.url.pathname;
     });
   });
 
-  document.querySelectorAll('form[data-web3form]').forEach((form) => {
+  document.querySelectorAll('form[data-cf-form]').forEach((form) => {
     const status = form.querySelector('[data-status]');
     const btn = form.querySelector('.cf-submit');
     form.addEventListener('submit', async (e) => {
@@ -200,9 +198,9 @@ const seite = Astro.url.pathname;
       // Honeypot: wenn ausgefüllt -> stiller Abbruch (Bot)
       if (form.querySelector('.cf-hp')?.checked) return;
 
-      const key = form.querySelector('input[name="access_key"]').value;
-      if (!key || key === 'DEIN-WEB3FORMS-KEY') {
-        status.textContent = 'Formular ist noch nicht konfiguriert (Web3Forms-Key fehlt).';
+      const endpoint = form.getAttribute('action') || '';
+      if (!endpoint || endpoint.endsWith('FORMTAXI-CODE')) {
+        status.textContent = 'Formular ist noch nicht konfiguriert (Form.taxi-Code fehlt).';
         status.className = 'cf-status err';
         return;
       }
@@ -212,21 +210,22 @@ const seite = Astro.url.pathname;
       btn.textContent = form.dataset.msgSending || '…';
 
       try {
-        const data = Object.fromEntries(new FormData(form));
-        const res = await fetch('https://api.web3forms.com/submit', {
+        const data = new FormData(form);
+        data.delete('botcheck');
+        const res = await fetch(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data),
+          headers: { Accept: 'application/json' },
+          body: data,
         });
-        const json = await res.json();
-        if (json.success) {
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.success) {
           status.textContent = form.dataset.msgOk || '';
           status.className = 'cf-status ok';
           form.reset();
           const ts = form.querySelector('[data-topic-select]');
           if (ts) syncGroups(ts);
         } else {
-          throw new Error(json.message || 'Fehler');
+          throw new Error(json.error_msg || json.error || 'Fehler');
         }
       } catch (err) {
         status.textContent = form.dataset.msgErr || '';
