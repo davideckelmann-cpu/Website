@@ -204,6 +204,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* WebP-Hülle um Bilder: erzeugt keinen eigenen Kasten, Layout bleibt wie mit <img> */
 picture { display: contents; }
+picture > source { display: none; }
 
 /* Links im Fließtext (z. B. Studio 183): dezent unterstrichen */
 .serie-head p a, .presse-copy p a, .presse-credits a { border-bottom: 1px solid var(--linie-flieder); transition: color .2s ease, border-color .2s ease; }

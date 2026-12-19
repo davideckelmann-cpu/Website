@@ -29,6 +29,9 @@ export default defineConfig({
     '/event-floristik-berlin/floristik-markenpraesentation-berlin': '/events/markenpraesentation/',
     '/event-floristik-berlin/blumen-private-feiern-berlin': '/events/private-anlaesse/',
     '/event-floristik-berlin/blumen-firmenevents-berlin': '/events/firmenevents/',
+    '/floristik-angebot/editorial-floristik': '/angebot/editorials/',
+    '/floristik-angebot': '/angebot/',
+    '/event-floristik-berlin': '/events/',
   },
 
 

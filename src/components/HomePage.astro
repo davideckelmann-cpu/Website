@@ -63,6 +63,7 @@ const leistungen = t.home.leistungen.map((l, i) => ({
   <section class="v-fuerwen">
     <div class="v-inner">
       <h2 data-reveal>{t.home.fuerWenH2}</h2>
+      <p class="v-fuerwen-text" data-reveal set:html={lang === 'de' ? t.home.fuerWenText : t.home.fuerWenText.replace('href="/abo/"', 'href="/en/abo/"')} />
       <ul class="v-branchen">
         {t.abo.raeume.map((r, i) => (
           <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
@@ -140,6 +141,8 @@ const leistungen = t.home.leistungen.map((l, i) => ({
   .v-b-name { font-family: var(--serif); font-size: 1.35rem; color: var(--pflaume); }
   .v-b-text { font-size: 0.92rem; color: var(--text-soft); line-height: 1.5; }
   .v-branchen a:hover .v-b-name { color: var(--malve); }
+  .v-fuerwen-text { color: var(--text-soft); margin-bottom: 1.5rem; max-width: 62ch; }
+  .v-fuerwen-text :global(a) { color: var(--pflaume); border-bottom: 1px solid var(--malve); }
   .v-referenz { margin-top: 2rem; color: var(--text-soft); max-width: 62ch; }
   .v-referenz-link { margin-top: 1rem; }
 
