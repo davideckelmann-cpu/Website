@@ -181,7 +181,7 @@ export const de = {
     benefits: [
       'Jede Lieferung neu, nach Saison gebunden',
       'Kein Planen, kein Einkaufen',
-      'Sie wählen den Rhythmus: wöchentlich oder alle zwei Wochen',
+      'Sie wählen das Modell und damit den Rhythmus: wöchentlich oder alle zwei Wochen',
       'Direkt in Ihre Räume in Berlin geliefert',
       'Passendes Gefäß auf Wunsch',
       'Abgestimmt auf Raum, Licht und Einrichtung',

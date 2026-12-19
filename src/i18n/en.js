@@ -181,7 +181,7 @@ export const en = {
     benefits: [
       'Every delivery new, made from the season',
       'No planning, no shopping',
-      'You choose the rhythm: weekly or every two weeks',
+      'You choose the model and with it the rhythm: weekly or every two weeks',
       'Delivered straight to your rooms in Berlin',
       'Matching vessel on request',
       'Matched to space, light and interior',
@@ -204,7 +204,7 @@ export const en = {
       { h: 'Rhythm', p: 'From then on we come weekly or every two weeks, each time with what is in season.' },
     ],
     saisonH2: 'What the year brings',
-    saisonText: 'A flower subscription in Berlin follows the seasons with us. We work with what is in bloom and source regionally where we can. So reception looks different in March than in October.',
+    saisonText: 'A flower subscription in Berlin follows the seasons with us. We work with what is in bloom and source regionally where we can. Your reception will look different in March than in October.',
     saison: [
       { s: 'Spring', t: 'Tulips, ranunculus, daffodils and flowering branches.' },
       { s: 'Summer', t: 'Delphinium, sunflowers, Queen Anne’s lace and grasses.' },
@@ -223,7 +223,7 @@ export const en = {
     faqH2: 'Flower subscription: frequently asked questions',
     faq: [
       { q: 'How does the flower subscription work?', a: 'You choose a model and a rhythm, weekly or every two weeks. Before we start, we talk about space, light and interior. Then, for each delivery, we make the flowers from what is in season, bring them to your rooms in Berlin and set them up.' },
-      { q: 'What does a flower subscription in Berlin cost?', a: 'Flex starts at €135 per month, Basic at €155, Standard at €235 and Gallery at €350. The exact price depends on size and rhythm. We give it to you in a quote after a short conversation.' },
+      { q: 'What does a flower subscription in Berlin cost?', a: 'Flex starts at €135 per month, Basic at €155, Standard at €235 and Gallery at €350. The exact price depends on size and rhythm. After a short conversation, we send you a quote.' },
       { q: 'How long does the subscription run?', a: 'The minimum term is one month unless agreed otherwise. After that you can cancel with four weeks’ notice to the end of a month; an email is enough. For example: if you start on 1 March and cancel on 20 March, the subscription ends on 30 April.' },
       { q: 'Can I pause the subscription, for example during holidays?', a: 'Yes. Let us know at least two weeks in advance and we will pause deliveries for that time.' },
       { q: 'Where do you deliver?', a: 'Across Berlin, straight to your business premises. We set up the flowers for you.' },
