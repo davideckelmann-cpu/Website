@@ -187,10 +187,10 @@ export const de = {
     ],
     modelleH2: 'Unsere Abo-Modelle',
     models: [
-      { name: 'Flex', desc: 'Ein ausgewogener Strauß alle zwei Wochen, für Räume, in denen Blumen länger stehen dürfen. Strauß oder Vase', rhythm: '1× alle zwei Wochen', price: 'ab 135 € / Monat', img: '/images/produkte/abo-flex.jpg', alt: 'Abo Flex: lockerer Strauß mit Rosen und Lisianthus in einer schmalen Vase auf weißem Sockel' },
       { name: 'Basic', desc: 'Ein kleiner Strauß für Empfang, Tresen oder Schreibtisch. Strauß oder Vase', rhythm: '1× pro Woche', price: 'ab 155 € / Monat', img: '/images/produkte/abo-basic.jpg', alt: 'Abo Basic: kleiner Strauß mit Celosia und gelben Blüten in einer schlanken Glasvase' },
       { name: 'Standard', desc: 'Ein ausgewogener Strauß, der den Raum trägt. Strauß oder Vase', rhythm: '1× pro Woche', price: 'ab 235 € / Monat', img: '/images/produkte/abo-standard.jpg', alt: 'Abo Standard: Strauß mit rosa Rosen und weißen Blüten in einer Glasvase auf weißem Sockel' },
       { name: 'Gallery', desc: 'Großzügig und raumgreifend, für Foyer oder Showroom. Strauß oder Vase', rhythm: '1× alle zwei Wochen', price: 'ab 350 € / Monat', img: '/images/produkte/abo-gallery.jpg', alt: 'Abo Gallery: großes Arrangement mit Gladiolen, Hortensie und hängendem Amaranth in einer silbernen Vase' },
+      { name: 'Flex', desc: 'Ein ausgewogener Strauß alle zwei Wochen, für Räume, in denen Blumen länger stehen dürfen. Strauß oder Vase', rhythm: '1× alle zwei Wochen', price: 'ab 135 € / Monat', img: '/images/produkte/abo-flex.jpg', alt: 'Abo Flex: lockerer Strauß mit Rosen und Lisianthus in einer schmalen Vase auf weißem Sockel' },
     ],
     ablaufH2: 'So beginnt Ihr Blumenabo',
     ablauf: [

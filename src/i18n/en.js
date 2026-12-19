@@ -187,10 +187,10 @@ export const en = {
     ],
     modelleH2: 'Our subscription models',
     models: [
-      { name: 'Flex', desc: 'A balanced bouquet every two weeks, for rooms where flowers may stay a little longer. Bouquet or vase', rhythm: 'once every two weeks', price: 'from €135 / month', img: '/images/produkte/abo-flex.jpg', alt: 'Flex subscription: loose bouquet with roses and lisianthus in a slim vase on a white plinth' },
       { name: 'Basic', desc: 'A small bouquet for reception, counter or desk. Bouquet or vase', rhythm: 'once a week', price: 'from €155 / month', img: '/images/produkte/abo-basic.jpg', alt: 'Basic subscription: small bouquet with celosia and yellow blooms in a slender glass vase' },
       { name: 'Standard', desc: 'A balanced bouquet that holds the room. Bouquet or vase', rhythm: 'once a week', price: 'from €235 / month', img: '/images/produkte/abo-standard.jpg', alt: 'Standard subscription: bouquet with pink roses and white blooms in a glass vase on a white plinth' },
       { name: 'Gallery', desc: 'Generous and expansive, for a foyer or showroom. Bouquet or vase', rhythm: 'once every two weeks', price: 'from €350 / month', img: '/images/produkte/abo-gallery.jpg', alt: 'Gallery subscription: large arrangement with gladioli, hydrangea and hanging amaranth in a silver vase' },
+      { name: 'Flex', desc: 'A balanced bouquet every two weeks, for rooms where flowers may stay a little longer. Bouquet or vase', rhythm: 'once every two weeks', price: 'from €135 / month', img: '/images/produkte/abo-flex.jpg', alt: 'Flex subscription: loose bouquet with roses and lisianthus in a slim vase on a white plinth' },
     ],
     ablaufH2: 'How your flower subscription begins',
     ablauf: [
