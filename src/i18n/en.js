@@ -69,6 +69,7 @@ export const en = {
     ],
   },
   eventsIndex: {
+    bildAlt: 'Exhibition space with a branch, moss and flowers in glass vases on a long shelf, a dog asleep in front',
     metaTitle: 'Event Floristry in Berlin — Lilac & Bergamot',
     metaDescription: 'Event floristry in Berlin for corporate events, brand presentations, scenography, weddings and private celebrations. Concept, delivery, setup and removal from one source.',
     eyebrow: 'Events',
@@ -253,6 +254,7 @@ export const en = {
     faq: [{"q": "How do I order a bouquet?", "a": "Use the form at the bottom of this page: choose a size, your preferred date, and delivery or collection. We reply within 24 hours with confirmation and price."}, {"q": "Where do you deliver?", "a": "Anywhere in Berlin, to your home, your office or straight to the person receiving the bouquet. We state the delivery cost with the confirmation."}, {"q": "Can I collect the bouquet?", "a": "Yes, from our studio at Berliner Allee 121 in Weißensee. We agree on the time with you."}, {"q": "Can I ask for particular flowers or colours?", "a": "Of course. We bind from what is in season and follow your colours and the occasion. If a flower is not available, we suggest an alternative."}, {"q": "How do I keep the bouquet fresh for longer?", "a": "Fresh, cool water, topped up every two days, trimming the stems at an angle each time. And keep it away from radiators and direct sun."}],
   },
   trauer: {
+    bildAlt: 'White orchids, calla and candles around a birch log in front of a church altar',
     metaTitle: 'Funeral Floristry Berlin — Lilac & Bergamot',
     metaDescription: 'Funeral floristry in Berlin: wreaths, arrangements, urn and casket flowers and condolence bouquets. Quietly designed, delivered on time, also at short notice.',
     eyebrowLink: 'Events', eyebrow: 'Funeral',

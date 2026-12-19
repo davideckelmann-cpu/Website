@@ -69,6 +69,7 @@ export const de = {
     ],
   },
   eventsIndex: {
+    bildAlt: 'Ausstellungsfläche mit Zweig, Moos und Blumen in Glasvasen auf einem langen Brett, davor ein schlafender Hund',
     metaTitle: 'Event-Floristik in Berlin — Lilac & Bergamot',
     metaDescription: 'Event-Floristik in Berlin für Firmenevents, Markenpräsentationen, Szenografie, Hochzeiten und private Feiern. Konzept, Lieferung, Aufbau und Abbau aus einer Hand.',
     eyebrow: 'Events',
@@ -253,6 +254,7 @@ export const de = {
     faq: [{"q": "Wie bestelle ich einen Strauß?", "a": "Über das Formular unten auf dieser Seite: Größe, Wunschtermin und Lieferung oder Abholung angeben. Wir melden uns innerhalb von 24 Stunden mit Bestätigung und Preis."}, {"q": "Wohin liefert ihr?", "a": "In ganz Berlin, nach Hause, ins Büro oder direkt zu der Person, die den Strauß bekommen soll. Die Lieferkosten nennen wir mit der Bestätigung."}, {"q": "Kann ich den Strauß abholen?", "a": "Ja, in unserem Studio in der Berliner Allee 121 in Weißensee. Den Zeitpunkt stimmen wir mit Ihnen ab."}, {"q": "Kann ich mir Blumen oder Farben wünschen?", "a": "Gern. Wir binden aus dem, was gerade Saison hat, und richten uns nach Ihren Farben und dem Anlass. Wenn eine Blume nicht zu bekommen ist, schlagen wir eine Alternative vor."}, {"q": "Wie bleibt der Strauß lange frisch?", "a": "Frisches, kühles Wasser, alle zwei Tage nachfüllen, die Stiele dabei schräg ein Stück anschneiden. Und kein Platz direkt neben der Heizung oder in der Sonne."}],
   },
   trauer: {
+    bildAlt: 'Weiße Orchideen, Calla und Kerzen um einen Birkenstamm vor dem Altar einer Kirche',
     metaTitle: 'Trauerfloristik Berlin — Lilac & Bergamot',
     metaDescription: 'Trauerfloristik in Berlin: Kränze, Gestecke, Urnen- und Sargschmuck und Kondolenzsträuße. Ruhig gestaltet, pünktlich geliefert, auch kurzfristig.',
     eyebrowLink: 'Events', eyebrow: 'Trauer',

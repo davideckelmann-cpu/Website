@@ -28,7 +28,7 @@ const bild = getPageImages('trauerfloristik');
   )}
   {bild.mode === 'single' && (
     <section class="container ed-media" data-reveal>
-      <img src={bild.image} alt="Lilac & Bergamot" loading="lazy" onerror="this.closest('section').style.display='none'" />
+      <img src={bild.image} alt={t.bildAlt || t.h1} loading="lazy" onerror="this.closest('section').style.display='none'" />
     </section>
   )}
 

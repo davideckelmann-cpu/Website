@@ -27,7 +27,7 @@ const categories = t.categories.map((c) => ({ ...c, href: L(c.href) }));
   )}
   {bild.mode === 'single' && (
     <section class="container page-media" data-reveal>
-      <img src={bild.image} alt="Lilac & Bergamot" loading="lazy" onerror="this.closest('section').style.display='none'" />
+      <img src={bild.image} alt={t.bildAlt || t.h1} loading="lazy" onerror="this.closest('section').style.display='none'" />
     </section>
   )}
 
