@@ -7,6 +7,7 @@ import { kategorienDe } from '../i18n/kategorien-angebot-de.js';
 import { kategorienEn } from '../i18n/kategorien-angebot-en.js';
 import { kategorienEventsDe } from '../i18n/kategorien-events-de.js';
 import { kategorienEventsEn } from '../i18n/kategorien-events-en.js';
+import { branchen } from '../i18n/branchen/index.js';
 
 const lang = getLangFromUrl(Astro.url);
 const ui = useTranslations(lang);
@@ -21,12 +22,13 @@ let props = Astro.props;
 if (dataKey) {
   const src = (lang === 'en' ? katEn : katDe)[dataKey] || katDe[dataKey];
   // Pfad wird aus dem Slug abgeleitet und bleibt in beiden Sprachen gleich (Präfix /en/ kommt aus der Seite)
-  props = { ...src, path: Astro.props.path, icon: Astro.props.icon };
+  const extra = branchen[dataKey] ? (branchen[dataKey][lang] || branchen[dataKey].de) : {};
+  props = { ...src, ...extra, path: Astro.props.path, icon: Astro.props.icon };
 }
 
 const {
   title, description, path, cluster, clusterHref, clusterLabel,
-  eyebrow, h1, intro, lead, sections = [], services = [], faq = [], image, images = [], icon, bilderAlt = [],
+  eyebrow, h1, intro, lead, sections = [], services = [], faq = [], image, images = [], icon, bilderAlt = [], heroAlt,
 } = props;
 // AUTOMATISCHE BILD-ERKENNUNG
 const auto = getPageImages(baseFromPath(path));
@@ -43,6 +45,7 @@ const spiegeln = spiegelBasis.length % 2 === 1;
 const introLocalized = (intro && lang !== defaultLang)
   ? intro.replace(/href="\/(?!en\/)/g, `href="/${lang}/`)
   : intro;
+const sectionsLocalized = sections.map((sec) => ({ ...sec, body: lang !== defaultLang ? sec.body.replace(/href="\/(?!en\/)/g, `href="/${lang}/`) : sec.body }));
 // Eigene Bildbeschreibung je Bild (keine Dubletten – wichtig für SEO & Screenreader)
 // Nutzt jetzt die konkrete Seiten-Überschrift (h1) statt nur den Cluster-Namen,
 // dadurch etwas spezifischer. Für ein einzelnes Foto lässt sich weiterhin ein
@@ -109,7 +112,7 @@ const faqJson = faqAll.length > 0 ? {
   {!portraitSet && autoImage && (
     <section class={`container ed-solo ${spiegeln ? 'spiegeln' : ''}`} data-reveal>
       <figure class="solo-media">
-        <img src={autoImage} alt={h1} loading="lazy" onerror="this.closest('section').style.display='none'" />
+        <img src={autoImage} alt={heroAlt || h1} loading="lazy" onerror="this.closest('section').style.display='none'" />
       </figure>
       <div class="solo-luft" aria-hidden="true"></div>
     </section>
@@ -134,7 +137,7 @@ const faqJson = faqAll.length > 0 ? {
     </section>
   )}
 
-  {sections.map((sec) => (
+  {sectionsLocalized.map((sec) => (
     <section class="lp-band">
       <div class="container" data-reveal>
         <h2>{sec.h}</h2>
@@ -178,7 +181,7 @@ const faqJson = faqAll.length > 0 ? {
   .lp-band { background: var(--bg-alt); padding-block: var(--sp-xl); margin-block: var(--sp-sm); }
   .lp-band h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 3.2vw, 2.1rem); margin-bottom: var(--sp-sm); }
   .lp-band :global(p) { color: var(--text-soft); max-width: 70ch; margin-bottom: 0.5rem; }
-  .lp-band :global(ul) { color: var(--text-soft); max-width: 70ch; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+  .lp-band :global(ul) { color: var(--text-soft); max-width: 70ch; padding-left: 1.2rem; display: grid; gap: 0.4rem; margin-bottom: 0.8rem; }
 
   /* Häufige Fragen: Haarlinien statt Boxen — passend zur Startseite */
   .lp-faq { padding-block: var(--sp-xl) var(--sp-2xl); }

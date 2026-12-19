@@ -55,7 +55,7 @@ const serviceJson = {
     <div class="model-rows">
       {t.models.map((m, i) => (
         <article class="model-row" data-reveal style={`--reveal-delay:${(i % 4) * 90}ms`}>
-          {m.img && <img class="model-img" src={m.img} alt={m.name} width="300" height="220" loading="lazy" />}
+          {m.img && <img class="model-img" src={m.img} alt={m.alt || m.name} width="300" height="220" loading="lazy" />}
           <div class="model-copy">
             <div class="model-top">
               <h3>{m.name}</h3>

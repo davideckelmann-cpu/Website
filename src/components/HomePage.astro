@@ -30,6 +30,7 @@ const leistungen = t.home.leistungen.map((l, i) => ({
     <div class="v-hero-type">
       <span class="v-eyebrow" data-reveal>{t.home.eyebrow}</span>
       <h1 data-reveal style="--reveal-delay:100ms">{t.home.h1_line1}<br>{t.home.h1_line2}<br><em>{t.home.h1_em}</em></h1>
+      <p class="v-klartext" data-reveal style="--reveal-delay:180ms">{t.home.klartext}</p>
     </div>
     {hero && (
       <figure class="v-hero-img">
@@ -55,6 +56,22 @@ const leistungen = t.home.leistungen.map((l, i) => ({
           {l.img && <img class="v-hoverbild" src={l.img} alt="" aria-hidden="true" loading="lazy" />}
         </a>
       ))}
+    </div>
+  </section>
+
+  <!-- FÜR WEN: Branchenseiten + Referenz -->
+  <section class="v-fuerwen">
+    <div class="v-inner">
+      <h2 data-reveal>{t.home.fuerWenH2}</h2>
+      <ul class="v-branchen">
+        {t.abo.raeume.map((r, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <a href={L(r.href)}><span class="v-b-name">{r.name}</span><span class="v-b-text">{r.text}</span></a>
+          </li>
+        ))}
+      </ul>
+      <p class="v-referenz" data-reveal>{t.home.referenz}</p>
+      <p class="v-referenz-link" data-reveal><a class="v-link" href={L('/events/firmenevents/')}>{t.home.referenzLink}</a></p>
     </div>
   </section>
 
@@ -111,6 +128,20 @@ const leistungen = t.home.leistungen.map((l, i) => ({
   .v-hero-img img {
     width: 100%; height: auto; display: block;      /* scharfe Kanten, kein Radius, kein Beschnitt */
   }
+
+  .v-klartext { margin-top: 1.8rem; font-size: 1.05rem; color: var(--text-soft); max-width: 34ch; }
+
+  /* FÜR WEN */
+  .v-fuerwen { max-width: var(--maxw); margin-inline: auto; padding: 0 var(--gutter) clamp(3rem, 8vw, 7rem); }
+  .v-fuerwen h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--pflaume); margin-bottom: 1.5rem; }
+  .v-branchen { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid var(--linie-flieder); }
+  .v-branchen li { border-bottom: 1px solid var(--linie-flieder); }
+  .v-branchen a { display: grid; gap: 0.35rem; align-content: start; height: 100%; padding: 1.3rem 1.2rem 1.3rem 0; }
+  .v-b-name { font-family: var(--serif); font-size: 1.35rem; color: var(--pflaume); }
+  .v-b-text { font-size: 0.92rem; color: var(--text-soft); line-height: 1.5; }
+  .v-branchen a:hover .v-b-name { color: var(--malve); }
+  .v-referenz { margin-top: 2rem; color: var(--text-soft); max-width: 62ch; }
+  .v-referenz-link { margin-top: 1rem; }
 
   /* LEERSTELLE */
   .v-statement { padding-block: clamp(4rem, 12vw, 10rem); text-align: center; }
