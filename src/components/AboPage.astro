@@ -69,6 +69,7 @@ const serviceJson = {
       ))}
     </div>
     <p class="note" data-reveal>{t.note}</p>
+    <p class="note abo-referenz" data-reveal set:html={t.referenz} />
   </section>
 
   <section class="container ablauf">
@@ -135,6 +136,7 @@ const serviceJson = {
   .model-cta:hover, .model-cta:focus-visible { color: var(--malve); border-color: var(--pflaume); }
   .rhythm { display: inline-block; margin-top: 0.6rem; font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
   .note { margin-top: var(--sp-lg); color: var(--text-soft); max-width: 70ch; }
+  .abo-referenz :global(a) { color: var(--pflaume); border-bottom: 1px solid var(--malve); }
   .ablauf, .saison { padding-bottom: var(--sp-2xl); }
   .ablauf > h2, .saison > h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom: var(--sp-md); }
   .ablauf-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--sp-md); border-top: 1px solid var(--linie-flieder); padding-top: var(--sp-md); }

@@ -3,11 +3,11 @@
 export const kategorienEn = {
   praxen: {
     title: 'Flowers for Medical Practices in Berlin — Lilac & Bergamot',
-    description: 'Flowers for medical practices, therapy rooms and waiting areas in Berlin. By subscription from €135 per month, with consultation, delivery and vessel service.',
-    cluster: 'Practices', clusterLabel: 'Services', clusterHref: '/angebot/',
-    h1: 'Flowers for practices in Berlin',
+    description: 'Flowers for medical practices, therapy rooms and waiting areas in Berlin. By subscription from €135 per month, with consultation, delivery and vases.',
+    cluster: 'Medical practices', clusterLabel: 'Services', clusterHref: '/angebot/',
+    h1: 'Flowers for medical practices in Berlin',
     lead: 'Calm floristry builds trust, especially in a practice. Seasonal and matched to your interior.',
-    intro: '<p>With our <a href="/abo/">flower subscription in Berlin</a> you receive fresh arrangements on a regular basis, from €135 per month. Consultation, delivery and vessel service are included, for medical, therapy and wellness practices in Berlin.</p><p>The arrangements settle into your rooms: a quiet bouquet at reception, a small accent in the waiting area, changing with the seasons.</p>',
+    intro: '<p>With our <a href="/abo/">flower subscription in Berlin</a> you receive fresh arrangements on a regular basis, from €135 per month. Consultation, delivery and vases are included, for medical, therapy and wellness practices in Berlin.</p><p>The arrangements settle into your rooms: a quiet bouquet at reception, a small accent in the waiting area, changing with the seasons.</p>',
     services: ['Bouquets for reception & waiting area','Floristry for treatment rooms','Small arrangements for the counter','Rotation service by subscription','Personal advice on colour & style'],
     faq: [
       {q:'When does a practice subscription make sense?',a:'A subscription starts from €135 per month, with delivery every two weeks.'},
